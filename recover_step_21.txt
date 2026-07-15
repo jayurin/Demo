@@ -1,0 +1,110 @@
+Created At: 2026-06-12T06:28:18Z
+Completed At: 2026-06-12T06:28:18Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 1193
+Total Bytes: 69080
+Showing lines 1 to 800
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: /**
+2:  * @license
+3:  * SPDX-License-Identifier: Apache-2.0
+4:  */
+5: 
+6: import React from 'react';
+7: import { 
+8:   HeartPulse, 
+9:   Activity, 
+10:   RefreshCw, 
+11:   Ban, 
+12:   Clock, 
+13:   Coins, 
+14:   AlertTriangle, 
+15:   Smartphone,
+16:   CheckCircle,
+17:   FileText,
+18:   PlusCircle,
+19:   User as UserIcon,
+20:   MoreHorizontal,
+21:   History,
+22:   Printer
+23: } from 'lucide-react';
+24: import { SystemStats, BorrowTransaction, Equipment } from '../types';
+25: 
+26: import { User } from '../types';
+27: 
+28: interface DashboardProps {
+29:   stats: SystemStats;
+30:   transactions: BorrowTransaction[];
+31:   equipment: Equipment[];
+32:   onNavigateToTab: (tab: string) => void;
+33:   onSelectTx: (tx: BorrowTransaction, docType: 'borrow_agreement' | 'return_receipt' | 'deposit_receipt') => void;
+34:   onPayDeposit: (tx: BorrowTransaction) => void;
+35:   currentUser: User;
+36:   onScheduleReturn: (txId: string, date: string, notes: string) => Promise<void>;
+37:   orgLatitude?: number;
+38:   orgLongitude?: number;
+39: }
+40: 
+41: export default function Dashboard({ 
+42:   stats, 
+43:   transactions, 
+44:   equipment,
+45:   onNavigateToTab,
+46:   onSelectTx,
+47:   onPayDeposit,
+48:   currentUser,
+49:   onScheduleReturn,
+50:   orgLatitude,
+51:   orgLongitude
+52: }: DashboardProps) {
+53: 
+54:   // Return Scheduling states for Patient (Borrower)
+55:   const [schedulingTxId, setSchedulingTxId] = React.useState<string | null>(null);
+56:   const [apptDate, setApptDate] = React.useState('');
+57:   const [apptNotes, setApptNotes] = React.useState('');
+58:   const [prEquipme
+<truncated 45284 bytes>
+ม</span>
+750:                       </td>
+751:                     </tr>
+752:                   ))}
+753:                 </tbody>
+754:               </table>
+755:             </div>
+756:           )}
+757:         </div>
+758:       </div>
+759:     );
+760:   }
+761: 
+762:   // Active Return Bookings for Staff, Admin to view
+763:   return (
+764:     <div className="space-y-6">
+765:       
+766:       {/* 1. คิวจองคืนคลังอุปกรณ์ */}
+767:       {['staff', 'admin'].includes(currentUser.role) && (
+768:         <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+769:           <div className="flex justify-between items-center pb-2 border-b border-slate-100">
+770:             <div>
+771:               <h3 className="text-base font-extrabold text-slate-800 flex items-center gap-2">
+772:                 <Clock className="w-5 h-5 text-indigo-600 animate-pulse" />
+773:                 1. คิวจองคืนคลังอุปกรณ์
+774:               </h3>
+775:             </div>
+776:             <span className="px-2.5 py-1 bg-amber-50 text-amber-700 rounded-full font-bold text-xs font-mono">
+777:               มี {returnBookings.length} คิวค้างนัด
+778:             </span>
+779:           </div>
+780: 
+781:           {returnBookings.length === 0 ? (
+782:             <div className="p-10 border border-dashed border-slate-150 rounded-xl text-center text-slate-400 text-xs italic font-semibold">
+783:               ไม่มีคิวจองคืนคลังอุปกรณ์ในขณะนี้
+784:             </div>
+785:           ) : (
+786:             <div className="overflow-x-auto border border-slate-150 rounded-xl">
+787:               <table className="w-full text-left text-xs mb-0">
+788:                 <thead>
+789:                  
+<truncated 1103 bytes>
+
+NOTE: The output was truncated because it was too long. Use a more targeted query or a smaller range to get the information you need.

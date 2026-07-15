@@ -1,0 +1,334 @@
+.card-m {
+  width: 100%;
+  height: 160px;
+  position: relative;
+  padding: 20px;
+  background: radial-gradient(178.94% 106.41% at 26.42% 106.41%, #FFF7B1 0%, rgba(255, 255, 255, 0) 71.88%), #FFFFFF;
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.05);
+  border-radius: 20px;
+  transition: transform 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
+  overflow: hidden;
+}
+
+.card-m:hover {
+  transform: scale(1.02);
+}
+
+.card-m-container {
+  width: 250px;
+  height: 250px;
+  position: absolute;
+  right: -50px;
+  top: -60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0.6);
+  pointer-events: none;
+}
+
+/* Animations */
+@keyframes float-m {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes spin-m {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse-m {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+/* 1. Pending Payments (Wait) - Clock */
+.card-m-wait {
+  background: radial-gradient(178.94% 106.41% at 26.42% 106.41%, #E0E7FF 0%, rgba(255, 255, 255, 0) 71.88%), #FFFFFF;
+}
+
+.geom-clock {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(to right, #818CF8, #6366F1);
+  position: relative;
+  animation: float-m 4s infinite ease-in-out;
+  box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.geom-clock-inner {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #EEF2FF;
+  position: relative;
+}
+
+.geom-clock-hand-1 {
+  width: 4px;
+  height: 30px;
+  background: #6366F1;
+  position: absolute;
+  left: 33px;
+  top: 10px;
+  border-radius: 2px;
+  transform-origin: bottom center;
+  animation: spin-m 12s linear infinite;
+}
+
+.geom-clock-hand-2 {
+  width: 4px;
+  height: 20px;
+  background: #818CF8;
+  position: absolute;
+  left: 33px;
+  top: 20px;
+  border-radius: 2px;
+  transform-origin: bottom center;
+  animation: spin-m 48s linear infinite;
+}
+
+/* 2. Deposits - Shield/Coin */
+.card-m-deposit {
+  background: radial-gradient(178.94% 106.41% at 26.42% 106.41%, #D1FAE5 0%, rgba(255, 255, 255, 0) 71.88%), #FFFFFF;
+}
+
+.geom-shield {
+  width: 90px;
+  height: 100px;
+  background: linear-gradient(135deg, #34D399, #10B981);
+  clip-path: polygon(50% 0%, 100% 20%, 100% 60%, 50% 100%, 0% 60%, 0% 20%);
+  position: relative;
+  animation: float-m 3.5s infinite ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.geom-shield-inner {
+  width: 60px;
+  height: 70px;
+  background: #ECFDF5;
+  clip-path: polygon(50% 0%, 100% 20%, 100% 60%, 50% 100%, 0% 60%, 0% 20%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.geom-coin {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #FCD34D;
+  border: 3px solid #F59E0B;
+  animation: pulse-m 2s infinite;
+}
+
+/* 3. Fines - Receipt */
+.card-m-fines {
+  background: radial-gradient(178.94% 106.41% at 26.42% 106.41%, #E0F2FE 0%, rgba(255, 255, 255, 0) 71.88%), #FFFFFF;
+}
+
+.geom-ticket {
+  width: 80px;
+  height: 110px;
+  background: linear-gradient(135deg, #38BDF8, #0EA5E9);
+  position: relative;
+  animation: float-m 3s infinite ease-in-out;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px 0;
+  box-shadow: 0 10px 20px rgba(14, 165, 233, 0.3);
+}
+
+.geom-ticket::before, .geom-ticket::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #E0F2FE;
+  border-radius: 50%;
+  top: 45px;
+}
+.geom-ticket::before { left: -10px; }
+.geom-ticket::after { right: -10px; }
+
+.geom-ticket-line {
+  width: 50px;
+  height: 6px;
+  background: #E0F2FE;
+  margin-bottom: 8px;
+  border-radius: 3px;
+}
+
+.geom-ticket-line.short {
+  width: 30px;
+}
+
+.geom-ticket-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 4px dashed #E0F2FE;
+  margin-top: auto;
+  animation: spin-m 10s linear infinite;
+}
+
+/* 4. Total Equipment - Blue/Sky */
+.card-m-total {
+  background: radial-gradient(178.94% 106.41% at 26.42% 106.41%, #F0F9FF 0%, rgba(255, 255, 255, 0) 71.88%), #FFFFFF;
+}
+.geom-heart {
+  width: 50px;
+  height: 50px;
+  background: #38BDF8;
+  position: relative;
+  transform: rotate(-45deg);
+  animation: pulse-m 1.5s infinite;
+  box-shadow: -5px 5px 15px rgba(56, 189, 248, 0.3);
+}
+.geom-heart::before, .geom-heart::after {
+  content: "";
+  width: 50px;
+  height: 50px;
+  background: #38BDF8;
+  border-radius: 50%;
+  position: absolute;
+}
+.geom-heart::before { top: -25px; left: 0; }
+.geom-heart::after { top: 0; left: 25px; }
+
+/* 5. Ready - Green/Emerald */
+.card-m-ready {
+  background: radial-gradient(178.94% 106.41% at 26.42% 106.41%, #ECFDF5 0%, rgba(255, 255, 255, 0) 71.88%), #FFFFFF;
+}
+.geom-check {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #10B981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float-m 3s infinite ease-in-out;
+  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+}
+.geom-check::after {
+  content: "";
+  width: 20px;
+  height: 40px;
+  border-bottom: 6px solid #ECFDF5;
+  border-right: 6px solid #ECFDF5;
+  transform: rotate(45deg);
+  margin-bottom: 10px;
+}
+
+/* 6. In Use - Orange/Amber */
+.card-m-inuse {
+  background: radial-gradient(178.94% 106.41% at 26.42% 106.41%, #FFFBEB 0%, rgba(255, 255, 255, 0) 71.88%), #FFFFFF;
+}
+.geom-pulse {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  background: #F59E0B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float-m 3.5s infinite ease-in-out;
+  box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+}
+.geom-pulse::after {
+  content: "";
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 6px dashed #FFFBEB;
+  animation: spin-m 8s linear infinite;
+}
+
+/* 7. Repairing - Red/Rose */
+.card-m-repair {
+  background: radial-gradient(178.94% 106.41% at 26.42% 106.41%, #FFF1F2 0%, rgba(255, 255, 255, 0) 71.88%), #FFFFFF;
+}
+.geom-ban {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 10px solid #EF4444;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float-m 4s infinite ease-in-out;
+  box-shadow: 0 10px 20px rgba(239, 68, 68, 0.2);
+}
+.geom-ban::after {
+  content: "";
+  width: 65px;
+  height: 10px;
+  background: #EF4444;
+  transform: rotate(-45deg);
+  position: absolute;
+}
+
+/* Typography for the cards */
+.card-m-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: relative;
+  z-index: 20;
+}
+
+.card-m-header span:first-child {
+  font-weight: 800;
+  font-size: 18px;
+  color: rgba(15, 23, 42, 0.7);
+  text-transform: uppercase;
+}
+
+.card-m-header span:last-child {
+  font-weight: 500;
+  font-size: 13px;
+  color: rgba(15, 23, 42, 0.5);
+}
+
+.card-m-temp {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  font-weight: 800;
+  font-size: 42px;
+  line-height: 1;
+  color: rgba(15, 23, 42, 0.85);
+  z-index: 20;
+  font-family: monospace;
+}
+
+.card-m-scale {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  padding: 6px 12px;
+  z-index: 20;
+}
+
+.card-m-scale span {
+  font-weight: 700;
+  font-size: 14px;
+  color: rgba(15, 23, 42, 0.6);
+}

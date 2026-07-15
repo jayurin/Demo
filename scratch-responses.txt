@@ -1,0 +1,1161 @@
+
+--- STEP 45 (GREP_SEARCH) ---
+Created At: 2026-06-11T02:25:05Z
+Completed At: 2026-06-11T02:25:05Z
+{"File":"c:\\Users\\sitha\\HosxpProject\\src\\components\\Dashboard.tsx","LineNumber":1388,"LineContent":"        {/* 4. รายการยืมล่าสุด */}"}
+{"File":"c:\\Users\\sitha\\HosxpProject\\src\\components\\Dashboard.tsx","LineNumber":1392,"LineContent":"              \u003ch3 className=\"text-md font-bold text-slate-800\"\u003eรายการยืมล่าสุด\u003c/h3\u003e"}
+{"File":"c:\\Users\\sitha\\HosxpProject\\src\\components\\Dashboard.tsx","LineNumber":2008,"LineContent":"              \u003ch3 className=\"text-md font-bold text-slate-800\"\u003eรายการยืมล่าสุด\u003c/h3\u003e"}
+--- STEP 48 (VIEW_FILE) ---
+Created At: 2026-06-11T02:25:11Z
+Completed At: 2026-06-11T02:25:11Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 2143
+Total Bytes: 127095
+Showing lines 1001 to 1800
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1001: 
+1002:               if (filtered.length === 0) {
+1003:                 return (
+1004:                   <div className="text-center py-8 text-slate-400 text-xs italic">
+1005:                     ไม่พบข้อมูลผู้ยืมที่ตรงกับคำสำคัญนี้ กรุณาลองระบบตัวสะกดอื่น
+1006:                   </div>
+1007:                 );
+1008:               }
+1009: 
+1010:               return filtered.map(tx => (
+1011:                 <div key={tx.id} className="border border-slate-100 p-3.5 rounded-xl bg-slate-50/50 hover:bg-slate-50 transition-colors flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+1012:                   <div className="space-y-1 font-sans">
+1013:                     <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-700">
+1014:                       <span className="font-mono font-bold text-sky-700">{tx.id}</span>
+1015:                       <span className="text-slate-300">|</span>
+1016:                       <strong className="text-slate-900 font-bold">{tx.borrowerName}</strong>
+1017:                       <span className="text-slate-500">({tx.borrowerPhone})</span>
+1018:                     </div>
+1019:                     <div className="text-[11px] text-slate-500">
+1020:                       <span>ผู้รับบริการหลัก: <strong className="text-slate-700">{tx.patientName}</strong></span>
+1021:                       <span className="mx-1.5">|</span>
+1022:                    
+<truncated 45282 bytes>
+key={tx.id} className="border border-slate-100 p-3 rounded-xl bg-slate-50/50 hover:bg-slate-50 transition-colors flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+1697:                     <div className="space-y-1">
+1698:                       <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-700">
+1699:                         <span className="font-mono font-bold text-sky-700">{tx.id}</span>
+1700:                         <span className="text-slate-300">|</span>
+1701:                         <strong className="text-slate-900 font-bold">{tx.borrowerName}</strong>
+1702:                         <span className="text-slate-500">({tx.borrowerPhone})</span>
+1703:                       </div>
+1704:                       <div className="text-[11px] text-slate-500">
+1705:                         <span>ผู้รับบริการหลัก: <strong className="text-slate-700">{tx.patientName}</strong></span>
+1706:                         <span className="mx-1.5">|</span>
+1707:                         <span>ความสัมพันธ์: <strong className="text-slate-700">{tx.patientRelation}</strong></span>
+1708:                       </div>
+1709:                       <div className="text-[11px] font-bold text-emerald-800">
+1710:                         เครื่องมือแพทย์ที่ยืม: {tx.items.map(i => i.name).join(', ')}
+1711:                       </div>
+1712:                     </div>
+1713:                     
+1714:                     <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+1715:                       <div>
+1716:                         {tx.status === 'pending_payment' && (
+1717:                           <span className="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded-lg text-[10px] font-bold">
+1718:                         
+<truncated 5524 bytes>
+
+NOTE: The output was truncated because it was too long. Use a more targeted query or a smaller range to get the information you need.
+--- STEP 51 (VIEW_FILE) ---
+Created At: 2026-06-11T02:25:20Z
+Completed At: 2026-06-11T02:25:20Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 2143
+Total Bytes: 127095
+Showing lines 1980 to 2080
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1980:                       {/* Return bar */}
+1981:                       <div 
+1982:                         style={{ height: rHeight }} 
+1983:                         className="w-3 bg-emerald-500 rounded-t-sm hover:bg-emerald-600 transition-all duration-300 relative"
+1984:                         title={`คืน ${data.returns}`}
+1985:                       >
+1986:                         <div className="absolute -top-7 left-1/2 -translate-x-1/2 bg-slate-800 text-white rounded text-[10px] px-1.5 py-0.5 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap z-10">
+1987:                           คืน {data.returns}
+1988:                         </div>
+1989:                       </div>
+1990:                     </div>
+1991:                     <span className="text-xs font-bold text-slate-500">{data.month}</span>
+1992:                   </div>
+1993:                 );
+1994:               })}
+1995:             </div>
+1996:             
+1997:             <div className="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-400 flex justify-between">
+1998:               <span>* พฤษภาคมเป็นสถิติเรียลไทม์บันทึกโดยเจ้าหน้าที่</span>
+1999:               <span className="text-sky-600 font-bold hover:underline cursor-pointer" onClick={() => onNavigateToTab('reports')}>
+2000:                 เปิดรายงานสรุปทั้งหมด &rarr;
+2001:               </span>
+2002:             </div>
+2003:           </div>
+2004: 
+2
+<truncated 3219 bytes>
+              )}
+2049:                       {tx.status === 'canceled' && (
+2050:                         <span className="px-2 py-0.5 bg-slate-50 text-slate-400 rounded-full font-bold text-[10px]">
+2051:                           ยกเลิกสัญญา
+2052:                         </span>
+2053:                       )}
+2054:                     </div>
+2055:                     
+2056:                     {/* Print triggers */}
+2057:                     <div className="flex justify-end gap-1.5 text-[10px]">
+2058:                       {tx.status === 'pending_payment' ? (
+2059:                         <button 
+2060:                           onClick={() => onPayDeposit(tx)}
+2061:                           className="text-indigo-600 hover:text-indigo-800 font-bold underline transition-colors"
+2062:                         >
+2063:                           รับเงิน
+2064:                         </button>
+2065:                       ) : (
+2066:                         <>
+2067:                           <button 
+2068:                             onClick={() => onSelectTx(tx, 'borrow_agreement')}
+2069:                             className="text-slate-500 hover:text-slate-800 font-bold underline transition-colors"
+2070:                           >
+2071:                             สัญญา
+2072:                           </button>
+2073:                           {tx.status === 'returned' && (
+2074:                             <button 
+2075:                               onClick={() => onSelectTx(tx, 'return_receipt')}
+2076:                               className="text-emerald-600 hover:text-emerald-800 font-bold underline transition-colors"
+2077:                             >
+2078:                               ใบคืน
+2079:                             </button>
+2080:                           )}
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+--- STEP 54 (VIEW_FILE) ---
+Created At: 2026-06-11T02:25:36Z
+Completed At: 2026-06-11T02:25:36Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 2143
+Total Bytes: 127095
+Showing lines 1 to 50
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: /**
+2:  * @license
+3:  * SPDX-License-Identifier: Apache-2.0
+4:  */
+5: 
+6: import React from 'react';
+7: import { 
+8:   HeartPulse, 
+9:   Activity, 
+10:   RefreshCw, 
+11:   Ban, 
+12:   Clock, 
+13:   Coins, 
+14:   AlertTriangle, 
+15:   Smartphone,
+16:   CheckCircle,
+17:   FileText,
+18:   Search,
+19:   PlusCircle
+20: } from 'lucide-react';
+21: import { SystemStats, BorrowTransaction, Equipment } from '../types';
+22: 
+23: import { User } from '../types';
+24: 
+25: interface DashboardProps {
+26:   stats: SystemStats;
+27:   transactions: BorrowTransaction[];
+28:   equipment: Equipment[];
+29:   onNavigateToTab: (tab: string) => void;
+30:   onSelectTx: (tx: BorrowTransaction, docType: 'borrow_agreement' | 'return_receipt' | 'deposit_receipt') => void;
+31:   onPayDeposit: (tx: BorrowTransaction) => void;
+32:   currentUser: User;
+33:   onScheduleReturn: (txId: string, date: string, notes: string) => Promise<void>;
+34:   orgLatitude?: number;
+35:   orgLongitude?: number;
+36: }
+37: 
+38: export default function Dashboard({ 
+39:   stats, 
+40:   transactions, 
+41:   equipment,
+42:   onNavigateToTab,
+43:   onSelectTx,
+44:   onPayDeposit,
+45:   currentUser,
+46:   onScheduleReturn,
+47:   orgLatitude,
+48:   orgLongitude
+49: }: DashboardProps) {
+50: 
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+--- STEP 57 (CODE_ACTION) ---
+Created At: 2026-06-11T02:26:37Z
+Completed At: 2026-06-11T02:26:39Z
+The following changes were made by the multi_replace_file_content tool to: c:\Users\sitha\HosxpProject\src\components\Dashboard.tsx. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -16,7 +16,10 @@
+   CheckCircle,
+   FileText,
+   Search,
+-  PlusCircle
++  PlusCircle,
++  User as UserIcon,
++  MoreHorizontal,
++  History
+ } from 'lucide-react';
+ import { SystemStats, BorrowTransaction, Equipment } from '../types';
+ 
+@@ -1396,81 +1396,149 @@
+             </span>
+           </div>
+ 
+-          <div className="divide-y divide-slate-100">
+-            {newestTransactions.map((tx) => (
+-              <div key={tx.id} className="py-3 flex flex-col sm:flex-row justify-between sm:items-start gap-2 text-xs">
+-                <div className="min-w-0 flex-1 space-y-1">
+-                  <div className="flex items-center gap-1.5 flex-wrap">
+-                    <span className="font-mono font-bold text-sky-700">{tx.id}</span>
+-                    <span className="text-slate-400">|</span>
+-                    <span className="font-bold text-slate-900">{tx.borrowerName}</span>
+-                    <span className="text-slate-400 font-medium">({tx.borrowerPhone})</span>
+-                  </div>
+-                  <p className="text-slate-500 font-semibold line-clamp-2">
+-                    คนไข้: <strong className="text-slate-700 font-bold">{tx.patientName}</strong> ({tx.patientRelation}) • <span style={{color:'#7d6050'}}>{tx.items.map(i => i.name).join(', ')}</span>
+-                  </p>
+-                  <div className="text-slate-400 font-medium">
+-                    ยืม: {tx.borrowDate} • กำหนดคืน: <span className="font-bold" style={{color:'#c95e22'}}>{tx.dueDate}</span>
+-                  </div>
+-                </div>
+-                
+-                <div className="text-right space-y-1.5 shrink-0">
+-                  <div className="wh
+<truncated 23286 bytes>
+                       <span className={`px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 ${badgeClass}`}>
++                              <Ban className="w-3.5 h-3.5" /> {badgeLabel}
++                            </span>
++                          )}
++                        </div>
++                      </div>
++                    </div>
++
++                    {/* Bottom Row */}
++                    <div className="flex items-center gap-4 flex-wrap">
++                      <div className="flex items-center gap-1.5 text-sm text-slate-600">
++                        <UserIcon className="w-4 h-4" /> ผู้ป่วย: <span className="font-bold text-slate-800">{tx.patientName} {(tx as any).patientLastName || ''}</span> <span className="text-slate-400">({tx.patientRelation || 'ตนเอง'})</span>
++                      </div>
++                      <div className="w-px h-4 bg-slate-300"></div>
++                      <div className="flex gap-2 flex-wrap">
++                        {(tx.items || []).map((item: any) => (
++                          <span key={item.id} className="bg-teal-50 text-teal-700 px-2.5 py-1 rounded-md text-xs font-bold border border-teal-100">
++                            {item.name}
++                          </span>
++                        ))}
++                      </div>
++                    </div>
++                  </div>
++                );
++              })}
++              
++              {!(newestTransactions?.length > 0) && (
++                <div className="text-center py-8 text-slate-400 text-xs italic bg-slate-50 rounded-xl border border-slate-100">
++                  ยังไม่มีรายการยืมล่าสุด
++                </div>
++              )}
+             </div>
+ 
+           </div>
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.
+--- STEP 60 (PLANNER_RESPONSE) ---
+ต้องขออภัยด้วยครับ! ในตอนแรกผมดันไปแก้ไขไฟล์ผิดโปรเจกต์ (ไปแก้ในโฟลเดอร์ `hosxp-next`) ทำให้หน้าจอในโปรเจกต์ `HosxpProject` ที่คุณรันอยู่ยังไม่เปลี่ยนครับ
+
+ตอนนี้ผมเข้าไปแก้ไขในโปรเจกต์ที่ถูกต้อง `c:\Users\sitha\HosxpProject\src\components\Dashboard.tsx` เรียบร้อยแล้วครับ
+
+สิ่งที่มีการเปลี่ยนแปลง:
+- เปลี่ยนหน้าตาให้เป็นรูปแบบ Card แบบมีเส้นขอบสีด้านซ้าย
+- แสดง Badge สถานะและปุ่มกด (เช่น รอชำระมัดจำ, กำลังยืมใช้งาน, คืนแล้ว) ในรูปแบบที่ตรงกับภาพต้นแบบ
+- เพิ่มไอคอน ผู้ป่วย (User) พร้อมกับแสดงชื่อและนามสกุลผู้ป่วย
+- จัดเรียง Layout ใหม่ให้เหมือนในรูปตัวอย่างทุกประการ ทั้งมุมมองของ Admin และพนักงาน
+
+รบกวนลองรีเฟรชหน้าต่างเบราว์เซอร์ดูอีกครั้งได้เลยครับ! หากมีส่วนไหนที่อยากให้ปรับแก้เพิ่มเติมแจ้งผมได้ทันทีครับ
+--- STEP 73 (LIST_DIRECTORY) ---
+Created At: 2026-06-11T03:09:53Z
+Completed At: 2026-06-11T03:09:53Z
+{"name":"BorrowForm.tsx","sizeBytes":"60037"}
+{"name":"BorrowLedger.tsx","sizeBytes":"66521"}
+{"name":"Dashboard.tsx","sizeBytes":"135730"}
+{"name":"FinanceWindow.tsx","sizeBytes":"19721"}
+{"name":"Inventory.tsx","sizeBytes":"44386"}
+{"name":"LoginView.tsx","sizeBytes":"7387"}
+{"name":"PrintDocument.tsx","sizeBytes":"24304"}
+{"name":"ReportsView.tsx","sizeBytes":"16172"}
+{"name":"ReturnForm.tsx","sizeBytes":"18076"}
+{"name":"SchemaView.tsx","sizeBytes":"14948"}
+{"name":"Settings.tsx","sizeBytes":"67010"}
+
+Summary: This directory contains 0 subdirectories and 11 files.
+--- STEP 79 (GREP_SEARCH) ---
+Created At: 2026-06-11T03:10:02Z
+Completed At: 2026-06-11T03:10:03Z
+{"File":"c:\\Users\\sitha\\HosxpProject\\src\\App.tsx","LineNumber":758,"LineContent":"                    onPayDeposit={async (tx) =\u003e { setActiveTab('finance'); }}"}
+{"File":"c:\\Users\\sitha\\HosxpProject\\src\\App.tsx","LineNumber":799,"LineContent":"                    onPayDeposit={handlePayDeposit}"}
+{"File":"c:\\Users\\sitha\\HosxpProject\\src\\components\\FinanceWindow.tsx","LineNumber":23,"LineContent":"  onPayDeposit: (borrowId: string, paymentMethod: 'cash' | 'transfer', customAmount?: number) =\u003e Promise\u003cvoid\u003e;"}
+{"File":"c:\\Users\\sitha\\HosxpProject\\src\\components\\FinanceWindow.tsx","LineNumber":31,"LineContent":"  onPayDeposit,"}
+{"File":"c:\\Users\\sitha\\HosxpProject\\src\\components\\FinanceWindow.tsx","LineNumber":50,"LineContent":"    await onPayDeposit(processingTxId, payMethod, customDepositAmount !== '' ? Number(customDepositAmount) : undefined);"}
+{"File":"c:\\Users\\sitha\\HosxpProject\\src\\components\\Dashboard.tsx","LineNumber":34,"LineContent":"  onPayDeposit: (tx: BorrowTransaction) =\u003e void;"}
+{"File":"c:\\Users\\sitha\\HosxpProject\\src\\components\\Dashboard.tsx","LineNumber":47,"LineContent":"  onPayDeposit,"}
+{"File":"c:\\Users\\sitha\\HosxpProject\\src\\components\\Dashboard.tsx","LineNumber":1073,"LineContent":"                          onClick={() =\u003e onPayDeposit(tx)}"}
+{"File":"c:\\Users\\sitha\\HosxpProject\\src\\components\\Dashboard.tsx","LineNumber":1472,"LineContent":"                                onClick={() =\u003e onPayDeposit(tx)}"}
+{"File":"c:\\Users\\sitha\\HosxpProject\\src\\components\\Dashboard.tsx","LineNumber":1818,"LineContent":"                            onClick={() =\u003e onPayDeposit(tx)}"}
+{"File":"c:\\Users\\sitha\\HosxpProject\\src\\components\\Dashboard.tsx","LineNumber":2154,"LineContent":"                                  onClick={() =\u003e onPayDeposit(tx)}"}
+--- STEP 106 (USER_INPUT) ---
+<USER_REQUEST>
+ที่รายการ รายการยืมล่าสุด ของหน้า dashboard ปรับให้เป็นแบบในรูปได้ไหม แต่เป็นภาษาไทยทั้งหมด 
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-11T11:14:41+07:00.
+
+The user's current state is as follows:
+Other open documents:
+- c:\Users\sitha\hosxp-next\src\app\admin\layout.tsx (LANGUAGE_TSX)
+- c:\Users\sitha\HosxpProject\DESIGN.md (LANGUAGE_MARKDOWN)
+- c:\Users\sitha\HosxpProject\src\components\Dashboard.tsx (LANGUAGE_TSX)
+- c:\Users\sitha\HosxpProject\index.html (LANGUAGE_HTML)
+- c:\Users\sitha\HosxpProject\src\components\Inventory.tsx (LANGUAGE_TSX)
+Running terminal commands:
+- npm run dev (in c:\Users\sitha\HosxpProject, running for 2h2m23s)
+</ADDITIONAL_METADATA>
+--- STEP 109 (VIEW_FILE) ---
+Created At: 2026-06-11T04:14:52Z
+Completed At: 2026-06-11T04:14:52Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 2284
+Total Bytes: 135730
+Showing lines 1380 to 1510
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1380:                 </div>
+1381:               </div>
+1382: 
+1383:               <div className="text-[10px] text-slate-400 pt-2 border-t border-slate-100 text-center font-semibold">
+1384:                 เปรียบเทียบความต้องการจากฐานข้อมูลสัญญารับบริการจริง
+1385:               </div>
+1386:             </div>
+1387: 
+1388:           </div>
+1389:         </div>
+1390: 
+1391:         {/* 4. รายการยืมล่าสุด */}
+1392:         <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-xs">
+1393:           <div className="flex justify-between items-center pb-3 border-b border-slate-100 mb-4">
+1394:             <div>
+1395:               <h3 className="text-md font-bold text-slate-800">รายการยืมล่าสุด</h3>
+1396:               <p className="text-xs text-slate-400 font-semibold">รายงานสัญญายืมล่าสุด 5 ลำดับของ อ.ด่านซ้าย จ.เลย</p>
+1397:             </div>
+1398:             <span className="text-xs text-sky-600 font-bold hover:underline cursor-pointer" onClick={() => onNavigateToTab('borrow-form')}>
+1399:               สัญญายืมใหม่ &rarr;
+1400:             </span>
+1401:           </div>
+1402: 
+1403:           <div className="flex flex-col gap-4">
+1404:             {newestTransactions.map((tx) => {
+1405:               const isOverdue = tx.status === 'borrowed' && new Date(tx.dueDate) < new Date();
+1406:  
+<truncated 5247 bytes>
+.5" /> {badgeLabel}
+1487:                             </span>
+1488:                             <div className="flex gap-2 mt-1 w-full justify-end">
+1489:                               <button 
+1490:                                 onClick={() => onSelectTx(tx, 'borrow_agreement')}
+1491:                                 className="bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-600 px-3 py-1.5 rounded-md text-xs font-bold flex items-center gap-1 transition-colors"
+1492:                               >
+1493:                                 <FileText className="w-3.5 h-3.5" /> สัญญา
+1494:                               </button>
+1495:                               <button className="bg-sky-50 hover:bg-sky-100 text-sky-800 px-2 py-1.5 rounded-md transition-colors border border-sky-100">
+1496:                                 <MoreHorizontal className="w-3.5 h-3.5" />
+1497:                               </button>
+1498:                             </div>
+1499:                           </>
+1500:                         )}
+1501:                         {tx.status === 'returned' && (
+1502:                           <>
+1503:                             <span className="bg-slate-100 text-slate-500 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 w-full justify-center">
+1504:                               <History className="w-3.5 h-3.5" /> {badgeLabel}
+1505:                             </span>
+1506:                             <button 
+1507:                               onClick={() => onSelectTx(tx, 'return_receipt')}
+1508:                               className="bg-sky-50 hover:bg-sky-100 text-sky-600 px-3 py-1.5 rounded-md text-xs font-bold mt-1 transition-colors w-full border border-sky-100"
+1509:                             >
+1510:                               ดูใบเสร็จ
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+--- STEP 112 (VIEW_FILE) ---
+Created At: 2026-06-11T04:14:56Z
+Completed At: 2026-06-11T04:14:56Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 2284
+Total Bytes: 135730
+Showing lines 1510 to 1540
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1510:                               ดูใบเสร็จ
+1511:                             </button>
+1512:                           </>
+1513:                         )}
+1514:                         {tx.status === 'canceled' && (
+1515:                           <span className={`px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 ${badgeClass}`}>
+1516:                             <Ban className="w-3.5 h-3.5" /> {badgeLabel}
+1517:                           </span>
+1518:                         )}
+1519:                       </div>
+1520:                     </div>
+1521:                   </div>
+1522: 
+1523:                   {/* Bottom Row */}
+1524:                   <div className="flex items-center gap-4 flex-wrap">
+1525:                     <div className="flex items-center gap-1.5 text-sm text-slate-600">
+1526:                       <UserIcon className="w-4 h-4" /> ผู้ป่วย: <span className="font-bold text-slate-800">{tx.patientName} {(tx as any).patientLastName || ''}</span> <span className="text-slate-400">({tx.patientRelation || 'ตนเอง'})</span>
+1527:                     </div>
+1528:                     <div className="w-px h-4 bg-slate-300"></div>
+1529:                     <div className="flex gap-2 flex-wrap">
+1530:                       {(tx.items || []).map((item: any) => (
+1531:                         <span key={item.id} className="bg-teal-50 text-teal-700 px-2.5 py-1 rounded-md text-xs font-bold border border-teal-100">
+1532:                           {item.name}
+1533:                         </span>
+1534:                       ))}
+1535:                     </div>
+1536:                   </div>
+1537:                 </div>
+1538:               );
+1539:             })}
+1540:             
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+--- STEP 115 (VIEW_FILE) ---
+Created At: 2026-06-11T04:15:06Z
+Completed At: 2026-06-11T04:15:06Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 2284
+Total Bytes: 135730
+Showing lines 2005 to 2165
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+2005:                 นำเข้าเป็นส่วนทุนพัฒนาระบบซ่อมและอะไหล่ทดแทน
+2006:               </p>
+2007:             </div>
+2008:           </div>
+2009: 
+2010:         </div>
+2011:       )}
+2012: 
+2013:       {/* Main Grid: Data trends and Recent borrowings */}
+2014:       {true && (
+2015:         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+2016:           
+2017:           {/* Visual borrowing trend chart using elegant SVG layout */}
+2018:           <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-xs lg:col-span-7 flex flex-col">
+2019:             <div className="flex justify-between items-center mb-6">
+2020:               <div>
+2021:                 <h3 className="text-md font-bold text-slate-800">แนวโน้มสถิติการยืมอุปกรณ์ทางการแพทย์</h3>
+2022:                 <p className="text-xs text-slate-400">สแกนยอดความต้องการยืมคืนอุปกรณ์สะสม รอบ 6 เดือนล่าสุด</p>
+2023:               </div>
+2024:               <div className="flex gap-4 text-xs font-semibold">
+2025:                 <span className="flex items-center gap-1.5 text-slate-500">
+2026:                   <span className="w-3 h-3 rounded-full bg-sky-500"></span> ยืม (ชุด)
+2027:                 </span>
+2028:                 <span className="flex items-center gap-1.5 text-slate-500">
+2029:                   <span className="w-3 
+<truncated 7188 bytes>
+flex gap-2">
+2140:                               <span>กำหนดคืน:</span> 
+2141:                               <span className={`font-bold ${isOverdue ? 'text-red-500' : 'text-slate-800'}`}>{tx.dueDate}</span>
+2142:                             </div>
+2143:                           )}
+2144:                         </div>
+2145: 
+2146:                         <div className="flex flex-col items-end gap-2 min-w-[140px]">
+2147:                           {tx.status === 'pending_payment' && (
+2148:                             <>
+2149:                               <span className={`px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 ${badgeClass}`}>
+2150:                                 <Clock className="w-3.5 h-3.5" /> {badgeLabel}
+2151:                               </span>
+2152:                               <div className="flex gap-2 mt-1 w-full justify-end">
+2153:                                 <button 
+2154:                                   onClick={() => onPayDeposit(tx)}
+2155:                                   className="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-md text-xs font-bold flex items-center gap-1 transition-colors"
+2156:                                 >
+2157:                                   <Coins className="w-3.5 h-3.5" /> รับมัดจำ
+2158:                                 </button>
+2159:                                 <button className="bg-slate-50 hover:bg-slate-100 text-slate-600 px-2 py-1.5 rounded-md transition-colors border border-slate-200">
+2160:                                   <FileText className="w-3.5 h-3.5" />
+2161:                                 </button>
+2162:                               </div>
+2163:                             </>
+2164:                           )}
+2165:                           {tx.status === 'borrowed' && (
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+--- STEP 118 (CODE_ACTION) ---
+Created At: 2026-06-11T04:16:19Z
+Completed At: 2026-06-11T04:16:20Z
+The following changes were made by the multi_replace_file_content tool to: c:\Users\sitha\HosxpProject\src\components\Dashboard.tsx. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -15,11 +15,11 @@
+   Smartphone,
+   CheckCircle,
+   FileText,
+-  Search,
+   PlusCircle,
+   User as UserIcon,
+   MoreHorizontal,
+-  History
++  History,
++  Printer
+ } from 'lucide-react';
+ import { SystemStats, BorrowTransaction, Equipment } from '../types';
+ 
+@@ -1389,13 +1389,10 @@
+ 
+         {/* 4. รายการยืมล่าสุด */}
+         <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-xs">
+-          <div className="flex justify-between items-center pb-3 border-b border-slate-100 mb-4">
+-            <div>
+-              <h3 className="text-md font-bold text-slate-800">รายการยืมล่าสุด</h3>
+-              <p className="text-xs text-slate-400 font-semibold">รายงานสัญญายืมล่าสุด 5 ลำดับของ อ.ด่านซ้าย จ.เลย</p>
+-            </div>
+-            <span className="text-xs text-sky-600 font-bold hover:underline cursor-pointer" onClick={() => onNavigateToTab('borrow-form')}>
+-              สัญญายืมใหม่ &rarr;
++          <div className="flex justify-between items-center pb-2 mb-4">
++            <h3 className="text-lg font-bold text-slate-900">รายการยืมล่าสุด</h3>
++            <span className="text-sm text-blue-600 font-bold hover:underline cursor-pointer flex items-center gap-1" onClick={() => onNavigateToTab('reports')}>
++              ดูทั้งหมด &rarr;
+             </span>
+           </div>
+ 
+@@ -1402,7 +1402,6 @@
+             {newestTransactions.map((tx) => {
+               const isOverdue = tx.status === 'borrowed' && new Date(tx.dueDate) < new Date();
+               
+-      
+<truncated 27196 bytes>
+        onClick={() => onSelectTx(tx, 'return_receipt')}
++                              className="bg-white hover:bg-slate-50 text-slate-800 px-4 py-1.5 rounded-lg text-sm font-bold transition-colors border border-slate-200 shadow-xs cursor-pointer"
++                            >
++                              ดูใบเสร็จ
++                            </button>
++                          </div>
++                        )}
++                      </div>
++                    </div>
++
++                    {/* Bottom Row */}
++                    <div className="flex gap-2 flex-wrap pt-0.5">
++                      {(tx.items || []).map((item: any) => (
++                        <span key={item.id} className="bg-slate-100 text-slate-700 px-3 py-1 rounded-md text-xs font-semibold">
++                          {item.name}
++                        </span>
++                      ))}
++                    </div>
++                  </div>
++                );
++              })}
++              
++              {!(newestTransactions?.length > 0) && (
++                <div className="text-center py-8 text-slate-400 text-xs italic bg-slate-50 rounded-xl border border-slate-100">
++                  ยังไม่มีรายการยืมล่าสุด
++                </div>
++              )}
++            </div>
++          </div>tify-between items-center mb-6">
+               <div>
+                 <h3 className="text-md font-bold text-slate-800">แนวโน้มสถิติการยืมอุปกรณ์ทางการแพทย์</h3>
+                 <p className="text-xs text-slate-400">สแกนยอดความต้องการยืมคืนอุปกรณ์สะสม รอบ 6 เดือนล่าสุด</p>
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.
+--- STEP 122 (USER_INPUT) ---
+<USER_REQUEST>
+[plugin:vite:react-babel] C:\Users\sitha\HosxpProject\src\components\Dashboard.tsx: Unexpected token, expected "," (1971:10)
+  1974 |               <h3 className="text-md font-bold text-slate-800">รายการยืมล่าสุด</h3>
+C:/Users/sitha/HosxpProject/src/components/Dashboard.tsx:1971:10
+1969|            </div>
+1970|  
+1971|            {/* Recent logs */}
+   |                ^
+1972|            <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-xs lg:col-span-5 space-y-4">
+1973|              <div className="flex justify-between items-center pb-2 border-b border-slate-100">
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-11T11:16:41+07:00.
+
+The user's current state is as follows:
+Other open documents:
+- c:\Users\sitha\HosxpProject\clear-transactions.ts (LANGUAGE_TYPESCRIPT)
+- c:\Users\sitha\HosxpProject\check-server.mjs (LANGUAGE_JAVASCRIPT)
+- c:\Users\sitha\HosxpProject\src\index.css (LANGUAGE_CSS)
+- c:\Users\sitha\hosxp-next\src\utils\conflict-checker.ts (LANGUAGE_TYPESCRIPT)
+- c:\Users\sitha\hosxp-next\src\store\useStore.ts (LANGUAGE_TYPESCRIPT)
+Running terminal commands:
+- npm run dev (in c:\Users\sitha\HosxpProject, running for 2h4m23s)
+</ADDITIONAL_METADATA>
+--- STEP 134 (VIEW_FILE) ---
+Created At: 2026-06-11T04:17:05Z
+Completed At: 2026-06-11T04:17:05Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 2179
+Total Bytes: 130183
+Showing lines 1800 to 2000
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1800:               มี {returnBookings.length} คิวค้างนัด
+1801:             </span>
+1802:           </div>
+1803: 
+1804:           <div className="overflow-x-auto border border-slate-150 rounded-xl">
+1805:           {/* Recent logs */}
+1806:           <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-xs lg:col-span-5 space-y-4">
+1807:             <div className="flex justify-between items-center pb-2 border-b border-slate-100 mb-4">
+1808:               <h3 className="text-lg font-bold text-slate-900">รายการยืมล่าสุด</h3>
+1809:               <span className="text-sm text-blue-600 font-bold hover:underline cursor-pointer flex items-center gap-1" onClick={() => onNavigateToTab('reports')}>
+1810:                 ดูทั้งหมด &rarr;
+1811:               </span>
+1812:             </div>
+1813: 
+1814:             <div className="flex flex-col gap-4">
+1815:               {newestTransactions.map((tx) => {
+1816:                 const isOverdue = tx.status === 'borrowed' && new Date(tx.dueDate) < new Date();
+1817:                 
+1818:                 let badgeClass = 'bg-slate-100 text-slate-600';
+1819:                 let badgeLabel = tx.status;
+1820:                 
+1821:                 if (tx.status === 'pending_payment') {
+1822:                   badgeClass = 'bg-red-100 text-red-700';
+1823:                   badgeLabel = 'รอชำระมัดจำ';
+1824:                 } else if (tx.status === 'borrowed') {
+1825:                   badgeClass = 'bg-green-100 text-green-700';
+1
+<truncated 9861 bytes>
+e="bg-white p-6 rounded-xl border border-slate-100 shadow-xs lg:col-span-5 space-y-4">
+1973:             <div className="flex justify-between items-center pb-2 border-b border-slate-100">
+1974:               <h3 className="text-md font-bold text-slate-800">รายการยืมล่าสุด</h3>
+1975:               <span className="text-xs text-sky-600 font-bold hover:underline cursor-pointer" onClick={() => onNavigateToTab('borrow-form')}>
+1976:                 สัญญายืมใหม่ &rarr;
+1977:               </span>
+1978:             </div>
+1979: 
+1980:             <div className="flex flex-col gap-4">
+1981:               {newestTransactions.map((tx) => {
+1982:                 const isOverdue = tx.status === 'borrowed' && new Date(tx.dueDate) < new Date();
+1983:                 
+1984:                 let borderClass = 'border-slate-200';
+1985:                 let badgeClass = 'bg-slate-100 text-slate-600';
+1986:                 let badgeLabel = tx.status;
+1987:                 
+1988:                 if (tx.status === 'pending_payment') {
+1989:                   borderClass = 'border-red-500';
+1990:                   badgeClass = 'bg-red-100 text-red-600';
+1991:                   badgeLabel = 'รอชำระมัดจำ';
+1992:                 } else if (tx.status === 'borrowed') {
+1993:                   borderClass = 'border-emerald-500';
+1994:                   badgeClass = 'bg-emerald-100 text-emerald-700';
+1995:                   badgeLabel = 'กำลังยืมใช้งาน';
+1996:                 } else if (tx.status === 'returned') {
+1997:                   borderClass = 'border-slate-400';
+1998:                   badgeClass = 'bg-slate-200 text-slate-600';
+1999:                   badgeLabel = 'คืนแล้ว';
+2000:                 } else if (tx.status === 'canceled') {
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+--- STEP 137 (VIEW_FILE) ---
+Created At: 2026-06-11T04:17:12Z
+Completed At: 2026-06-11T04:17:12Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 2179
+Total Bytes: 130183
+Showing lines 1950 to 2050
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1950:                         title={`คืน ${data.returns}`}
+1951:                       >
+1952:                         <div className="absolute -top-7 left-1/2 -translate-x-1/2 bg-slate-800 text-white rounded text-[10px] px-1.5 py-0.5 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap z-10">
+1953:                           คืน {data.returns}
+1954:                         </div>
+1955:                       </div>
+1956:                     </div>
+1957:                     <span className="text-xs font-bold text-slate-500">{data.month}</span>
+1958:                   </div>
+1959:                 );
+1960:               })}
+1961:             </div>
+1962:             
+1963:             <div className="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-400 flex justify-between">
+1964:               <span>* พฤษภาคมเป็นสถิติเรียลไทม์บันทึกโดยเจ้าหน้าที่</span>
+1965:               <span className="text-sky-600 font-bold hover:underline cursor-pointer" onClick={() => onNavigateToTab('reports')}>
+1966:                 เปิดรายงานสรุปทั้งหมด &rarr;
+1967:               </span>
+1968:             </div>
+1969:           </div>
+1970: 
+1971:           {/* Recent logs */}
+1972:           <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-xs lg:col-span-5 space-y-4">
+1973:             <div className="flex justify-between items-center pb-2 border-b border-slate-100">
+1974:               
+<truncated 3228 bytes>
+         <span>วันที่ยืม:</span> 
+2026:                             <span className="font-bold text-slate-800">{tx.borrowDate}</span>
+2027:                           </div>
+2028:                           {tx.status === 'returned' && (tx as any).returnDate ? (
+2029:                             <div className="flex gap-2">
+2030:                               <span>วันที่คืน:</span> 
+2031:                               <span className="font-bold text-slate-800">{(tx as any).returnDate}</span>
+2032:                             </div>
+2033:                           ) : (
+2034:                             <div className="flex gap-2">
+2035:                               <span>กำหนดคืน:</span> 
+2036:                               <span className={`font-bold ${isOverdue ? 'text-red-500' : 'text-slate-800'}`}>{tx.dueDate}</span>
+2037:                             </div>
+2038:                           )}
+2039:                         </div>
+2040: 
+2041:                         <div className="flex flex-col items-end gap-2 min-w-[140px]">
+2042:                           {tx.status === 'pending_payment' && (
+2043:                             <>
+2044:                               <span className={`px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 ${badgeClass}`}>
+2045:                                 <Clock className="w-3.5 h-3.5" /> {badgeLabel}
+2046:                               </span>
+2047:                               <div className="flex gap-2 mt-1 w-full justify-end">
+2048:                                 <button 
+2049:                                   onClick={() => onPayDeposit(tx)}
+2050:                                   className="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-md text-xs font-bold flex items-center gap-1 transition-colors"
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+--- STEP 140 (VIEW_FILE) ---
+Created At: 2026-06-11T04:17:48Z
+Completed At: 2026-06-11T04:17:49Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 2179
+Total Bytes: 130183
+Showing lines 1800 to 2179
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1800:               มี {returnBookings.length} คิวค้างนัด
+1801:             </span>
+1802:           </div>
+1803: 
+1804:           <div className="overflow-x-auto border border-slate-150 rounded-xl">
+1805:           {/* Recent logs */}
+1806:           <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-xs lg:col-span-5 space-y-4">
+1807:             <div className="flex justify-between items-center pb-2 border-b border-slate-100 mb-4">
+1808:               <h3 className="text-lg font-bold text-slate-900">รายการยืมล่าสุด</h3>
+1809:               <span className="text-sm text-blue-600 font-bold hover:underline cursor-pointer flex items-center gap-1" onClick={() => onNavigateToTab('reports')}>
+1810:                 ดูทั้งหมด &rarr;
+1811:               </span>
+1812:             </div>
+1813: 
+1814:             <div className="flex flex-col gap-4">
+1815:               {newestTransactions.map((tx) => {
+1816:                 const isOverdue = tx.status === 'borrowed' && new Date(tx.dueDate) < new Date();
+1817:                 
+1818:                 let badgeClass = 'bg-slate-100 text-slate-600';
+1819:                 let badgeLabel = tx.status;
+1820:                 
+1821:                 if (tx.status === 'pending_payment') {
+1822:                   badgeClass = 'bg-red-100 text-red-700';
+1823:                   badgeLabel = 'รอชำระมัดจำ';
+1824:                 } else if (tx.status === 'borrowed') {
+1825:                   badgeClass = 'bg-green-100 text-green-700';
+1
+<truncated 22382 bytes>
+-[140px] font-sans">
+2156:               <p className="text-slate-800 border-b border-slate-100 pb-1 flex items-center gap-1">🗺️ คำอธิบายตำแหน่ง</p>
+2157:               <div className="flex items-center gap-2">
+2158:                 <span className="w-2.5 h-2.5 bg-rose-600 rounded-md border border-white flex items-center justify-center text-[7px] text-white">🏥</span>
+2159:                 <span className="text-slate-600">รพ.สมเด็จพระยุพราชด่านซ้าย</span>
+2160:               </div>
+2161:               <div className="flex items-center gap-2">
+2162:                 <span className="w-2.5 h-2.5 bg-sky-600 rounded-full border border-white flex items-center justify-center text-[6px] text-white">📍</span>
+2163:                 <span className="text-slate-600">พิกัดเครื่องใช้สอยตามบ้าน ({mappedPins.length} ตร.)</span>
+2164:               </div>
+2165:             </div>
+2166:           </div>
+2167:           
+2168:           <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-150 flex flex-col md:flex-row justify-between items-start md:items-center gap-2 text-[11px] font-medium text-slate-500 font-sans">
+2169:             <span className="font-bold text-slate-600 font-sans">💡 คำค้นแนะนำ:</span>
+2170:             <span>ท่านสามารถคลิกที่ปุ่มหมุด 📍 ในชุมชนแผนที่ เพื่อดูชื่อผู้รับบริการ เลขสัญญา และชื่อผู้ถือสิทธิตามพิกัดจีพีเอสจริง</span>
+2171:           </div>
+2172:         </div>
+2173:       )}
+2174: 
+2175:     </div>
+2176:   );
+2177: }
+2178: 
+2179: 
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+--- STEP 149 (GENERIC) ---
+Created At: 2026-06-11T04:18:49Z
+Completed At: 2026-06-11T04:18:49Z
+Task: 8031ac53-3ecf-4bb8-a880-8e19330e30aa/task-146
+Status: DONE
+Log: C:\Users\sitha\.gemini\antigravity-ide\brain\8031ac53-3ecf-4bb8-a880-8e19330e30aa\.system_generated\tasks\task-146.log
+Log output:
+Dashboard.tsx repaired successfully.
+
+Last progress: 3s ago
+
+
+REMINDER: Do not call this tool again to poll or wait for updates. You will be automatically notified when the task completes or a message arrives. If you need a bounded wait, use the `schedule` tool -- it waits silently in the background and suppresses its notification if you are woken by another event.
+--- STEP 150 (SYSTEM_MESSAGE) ---
+The following is a <SYSTEM_MESSAGE> not actually sent by the user. It is provided by the system as important information to pay attention to.
+
+<SYSTEM_MESSAGE>
+[Message] timestamp=2026-06-11T04:18:45Z sender=8031ac53-3ecf-4bb8-a880-8e19330e30aa/task-146 priority=MESSAGE_PRIORITY_HIGH content=Task id "8031ac53-3ecf-4bb8-a880-8e19330e30aa/task-146" finished with result:
+
+				The command completed successfully.
+				Output:
+				Dashboard.tsx repaired successfully.
+
+
+Log: file:///C:/Users/sitha/.gemini/antigravity-ide/brain/8031ac53-3ecf-4bb8-a880-8e19330e30aa/.system_generated/tasks/task-146.log
+</SYSTEM_MESSAGE>
+--- STEP 153 (VIEW_FILE) ---
+Created At: 2026-06-11T04:18:53Z
+Completed At: 2026-06-11T04:18:54Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 1156
+Total Bytes: 67323
+Showing lines 1156 to 1156
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1156: 
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+--- STEP 156 (VIEW_FILE) ---
+Created At: 2026-06-11T04:19:03Z
+Completed At: 2026-06-11T04:19:03Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 1156
+Total Bytes: 67323
+Showing lines 1100 to 1156
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1100:             </div>
+1101: 
+1102:           </div>
+1103: 
+1104:         </div>
+1105:       )}
+1106: 
+1107:       {/* 5. แผนที่พิกัดแสดงตำแหน่งที่ยืมอุปกรณ์การแพทย์ไปใช้สำหรับเจ้าหน้าที่ */}
+1108:       {['staff'].includes(currentUser.role) && (
+1109:         <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+1110:           <div>
+1111:             <div className="flex items-center gap-2">
+1112:               <span className="flex h-2.5 w-2.5 relative">
+1113:                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-450 opacity-75"></span>
+1114:                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-500"></span>
+1115:               </span>
+1116:               <h3 className="text-md font-extrabold text-slate-800">แผนที่พิกัดแสดงตำแหน่งที่ยืมอุปกรณ์ทางการแพทย์ (Leaflet Coords Map)</h3>
+1117:             </div>
+1118:             <p className="text-xs text-slate-400 font-semibold font-sans">
+1119:               แสดงพิกัดจริงของเตียงผู้ป่วย ถังออกซิเจน และเครื่องผลิตออกซิเจนที่กระจายบริการตามบ้านพักผู้ป่วยติดเตียงใน อ.ด่านซ้า
+<truncated 703 bytes>
+-[140px] font-sans">
+1133:               <p className="text-slate-800 border-b border-slate-100 pb-1 flex items-center gap-1">🗺️ คำอธิบายตำแหน่ง</p>
+1134:               <div className="flex items-center gap-2">
+1135:                 <span className="w-2.5 h-2.5 bg-rose-600 rounded-md border border-white flex items-center justify-center text-[7px] text-white">🏥</span>
+1136:                 <span className="text-slate-600">รพ.สมเด็จพระยุพราชด่านซ้าย</span>
+1137:               </div>
+1138:               <div className="flex items-center gap-2">
+1139:                 <span className="w-2.5 h-2.5 bg-sky-600 rounded-full border border-white flex items-center justify-center text-[6px] text-white">📍</span>
+1140:                 <span className="text-slate-600">พิกัดเครื่องใช้สอยตามบ้าน ({mappedPins.length} ตร.)</span>
+1141:               </div>
+1142:             </div>
+1143:           </div>
+1144:           
+1145:           <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-150 flex flex-col md:flex-row justify-between items-start md:items-center gap-2 text-[11px] font-medium text-slate-500 font-sans">
+1146:             <span className="font-bold text-slate-600 font-sans">💡 คำค้นแนะนำ:</span>
+1147:             <span>ท่านสามารถคลิกที่ปุ่มหมุด 📍 ในชุมชนแผนที่ เพื่อดูชื่อผู้รับบริการ เลขสัญญา และชื่อผู้ถือสิทธิตามพิกัดจีพีเอสจริง</span>
+1148:           </div>
+1149:         </div>
+1150:       )}
+1151: 
+1152:     </div>
+1153:   );
+1154: }
+1155: 
+1156: 
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+--- STEP 188 (VIEW_FILE) ---
+Created At: 2026-06-11T04:20:09Z
+Completed At: 2026-06-11T04:20:09Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 1156
+Total Bytes: 67323
+Showing lines 1000 to 1100
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1000:                         <div className="flex flex-col items-end text-sm text-slate-600 gap-1.5 font-medium">
+1001:                           <div className="flex gap-2">
+1002:                             <span>วันที่ยืม:</span> 
+1003:                             <span className="font-bold text-slate-800">{tx.borrowDate}</span>
+1004:                           </div>
+1005:                           {tx.status === 'returned' && (tx as any).returnDate ? (
+1006:                             <div className="flex gap-2">
+1007:                               <span>วันที่คืน:</span> 
+1008:                               <span className="font-bold text-slate-800">{(tx as any).returnDate}</span>
+1009:                             </div>
+1010:                           ) : (
+1011:                             <div className="flex gap-2">
+1012:                               <span>กำหนดคืน:</span> 
+1013:                               <span className={`font-bold ${isOverdue ? 'text-red-500' : 'text-slate-800'}`}>{tx.dueDate}</span>
+1014:                             </div>
+1015:                           )}
+1016:                         </div>
+1017: 
+1018:                         <div className="flex flex-col items-end gap-2 min-w-[140px]">
+1019:                           {tx.status === 'pending_payment' && (
+1020:                             <>
+1021:                               <span className={`px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 ${badgeClass}`}>
+1022:                                 <Clock classNam
+<truncated 3554 bytes>
+bold flex items-center gap-1.5 ${badgeClass}`}>
+1070:                               <Ban className="w-3.5 h-3.5" /> {badgeLabel}
+1071:                             </span>
+1072:                           )}
+1073:                         </div>
+1074:                       </div>
+1075:                     </div>
+1076: 
+1077:                     {/* Bottom Row */}
+1078:                     <div className="flex items-center gap-4 flex-wrap">
+1079:                       <div className="flex items-center gap-1.5 text-sm text-slate-600">
+1080:                         <UserIcon className="w-4 h-4" /> ผู้ป่วย: <span className="font-bold text-slate-800">{tx.patientName} {(tx as any).patientLastName || ''}</span> <span className="text-slate-400">({tx.patientRelation || 'ตนเอง'})</span>
+1081:                       </div>
+1082:                       <div className="w-px h-4 bg-slate-300"></div>
+1083:                       <div className="flex gap-2 flex-wrap">
+1084:                         {(tx.items || []).map((item: any) => (
+1085:                           <span key={item.id} className="bg-teal-50 text-teal-700 px-2.5 py-1 rounded-md text-xs font-bold border border-teal-100">
+1086:                             {item.name}
+1087:                           </span>
+1088:                         ))}
+1089:                       </div>
+1090:                     </div>
+1091:                   </div>
+1092:                 );
+1093:               })}
+1094:               
+1095:               {!(newestTransactions?.length > 0) && (
+1096:                 <div className="text-center py-8 text-slate-400 text-xs italic bg-slate-50 rounded-xl border border-slate-100">
+1097:                   ยังไม่มีรายการยืมล่าสุด
+1098:                 </div>
+1099:               )}
+1100:             </div>
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+--- STEP 191 (VIEW_FILE) ---
+Created At: 2026-06-11T04:20:14Z
+Completed At: 2026-06-11T04:20:14Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 1156
+Total Bytes: 67323
+Showing lines 900 to 1000
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+900:                 <span className="flex items-center gap-1.5 text-slate-500">
+901:                   <span className="w-3 h-3 rounded-full bg-emerald-500"></span> คืน (ชุด)
+902:                 </span>
+903:               </div>
+904:             </div>
+905:             
+906:             <div className="flex-1 min-h-[220px] flex items-end justify-between px-2 pt-4">
+907:               {monthlyData.map((data, idx) => {
+908:                 const bHeight = `${(data.borrows / maxVal) * 100}%`;
+909:                 const rHeight = `${(data.returns / maxVal) * 100}%`;
+910:                 return (
+911:                   <div key={idx} className="flex flex-col items-center gap-2 w-12 flex-1 group">
+912:                     <div className="w-full h-36 flex items-end justify-center gap-1.5 pb-1">
+913:                       {/* Borrow bar */}
+914:                       <div 
+915:                         style={{ height: bHeight }} 
+916:                         className="w-3 bg-sky-500 rounded-t-sm hover:bg-sky-600 transition-all duration-300 relative"
+917:                         title={`ยืม ${data.borrows}`}
+918:                       >
+919:                         <div className="absolute -top-7 left-1/2 -translate-x-1/2 bg-slate-800 text-white rounded text-[10px] px-1.5 py-0.5 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap z-10">
+920:                           ยืม {data.borrows}
+921:                         </div>
+922:                       </div>
+923:                       {/* Return bar */}
+924:           
+<truncated 3009 bytes>
+ld-700';
+972:                   badgeLabel = 'กำลังยืมใช้งาน';
+973:                 } else if (tx.status === 'returned') {
+974:                   borderClass = 'border-slate-400';
+975:                   badgeClass = 'bg-slate-200 text-slate-600';
+976:                   badgeLabel = 'คืนแล้ว';
+977:                 } else if (tx.status === 'canceled') {
+978:                   borderClass = 'border-slate-300';
+979:                   badgeClass = 'bg-slate-100 text-slate-500';
+980:                   badgeLabel = 'ยกเลิก';
+981:                 }
+982: 
+983:                 return (
+984:                   <div key={tx.id} className={`bg-white rounded-lg p-4 shadow-sm border-l-4 ${borderClass} flex flex-col gap-3 border-y border-r border-slate-100`}>
+985:                     {/* Top Row */}
+986:                     <div className="flex flex-col md:flex-row justify-between md:items-start gap-4">
+987:                       <div className="flex items-center gap-3 flex-wrap">
+988:                         <span className="bg-sky-50 text-sky-800 px-3 py-1 rounded-full text-sm font-bold font-mono border border-sky-100">
+989:                           {tx.id}
+990:                         </span>
+991:                         <span className="text-base font-bold text-slate-800">
+992:                           {tx.borrowerName} {tx.borrowerLastName || ''}
+993:                         </span>
+994:                         <span className="text-sm text-slate-500 font-medium">
+995:                           ({tx.borrowerPhone || '-'})
+996:                         </span>
+997:                       </div>
+998: 
+999:                       <div className="flex items-start gap-6 flex-wrap">
+1000:                         <div className="flex flex-col items-end text-sm text-slate-600 gap-1.5 font-medium">
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+--- STEP 194 (VIEW_FILE) ---
+Created At: 2026-06-11T04:20:20Z
+Completed At: 2026-06-11T04:20:20Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 1156
+Total Bytes: 67323
+Showing lines 1 to 100
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: /**
+2:  * @license
+3:  * SPDX-License-Identifier: Apache-2.0
+4:  */
+5: 
+6: import React from 'react';
+7: import { 
+8:   HeartPulse, 
+9:   Activity, 
+10:   RefreshCw, 
+11:   Ban, 
+12:   Clock, 
+13:   Coins, 
+14:   AlertTriangle, 
+15:   Smartphone,
+16:   CheckCircle,
+17:   FileText,
+18:   PlusCircle,
+19:   User as UserIcon,
+20:   MoreHorizontal,
+21:   History,
+22:   Printer
+23: } from 'lucide-react';
+24: import { SystemStats, BorrowTransaction, Equipment } from '../types';
+25: 
+26: import { User } from '../types';
+27: 
+28: interface DashboardProps {
+29:   stats: SystemStats;
+30:   transactions: BorrowTransaction[];
+31:   equipment: Equipment[];
+32:   onNavigateToTab: (tab: string) => void;
+33:   onSelectTx: (tx: BorrowTransaction, docType: 'borrow_agreement' | 'return_receipt' | 'deposit_receipt') => void;
+34:   onPayDeposit: (tx: BorrowTransaction) => void;
+35:   currentUser: User;
+36:   onScheduleReturn: (txId: string, date: string, notes: string) => Promise<void>;
+37:   orgLatitude?: number;
+38:   orgLongitude?: number;
+39: }
+40: 
+41: export default function Dashboard({ 
+42:   stats, 
+43:   transactions, 
+44:   equipment,
+45:   onNavigateToTab,
+46:   onSelectTx,
+47:   onPayDeposit,
+48:   currentUser,
+49:   onScheduleReturn,
+50:   orgLatitude,
+51:   orgLongitude
+52: }: DashboardProps) {
+53: 
+54:   // Return Scheduling states for Patient (Borrower)
+55:   const [schedulingTxId, setSchedulingTxId] = React.useState<string | null>(null);
+56:   const [apptDate, setApptDate] = React.useState('');
+57:   const [apptNotes, setApptNotes] = React.useState('');
+58:   const [prEquipmentPage, setPrEquipmentPage] = React.useState(1);
+59: 
+60:   // Borrower search filter state for PR and staff
+61:   const [borrowerSearchQuery, setBorrowerSearchQuery] = React.useState('');
+62: 
+63:   const [showStepsModal, setShowStepsModal] = React.useState(false);
+64: 
+65:   const [mapLoaded, setMapLoaded] = React.useState(false);
+66:   const mapContainerRef = React.useRef<HTMLDivElement>(null);
+67:   const mapInstanceRef = React.useRef<any>(null);
+68: 
+69:   // Extract borrowed locations for map
+70:   const mappedPins = React.useMemo(() => {
+71:     return transactions
+72:       .filter(tx => tx.status === 'borrowed')
+73:       .map(tx => {
+74:         let lat = parseFloat(tx.patientLatitude || '');
+75:         let lng = parseFloat(tx.patientLongitude || '');
+76:         
+77:         if (isNaN(lat) || isNaN(lng)) {
+78:           const hash = tx.id.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+79:           const latOffset = ((hash % 100) / 10000) - 0.005;
+80:           const lngOffset = (((hash * 17) % 100) / 10000) - 0.005;
+81:           lat = (orgLatitude !== undefined ? Number(orgLatitude) : 17.272183) + latOffset;
+82:           lng = (orgLongitude !== undefined ? Number(orgLongitude) : 101.127814) + lngOffset;
+83:         }
+84: 
+85:         return {
+86:           id: tx.id,
+87:           patientName: tx.patientName,
+88:           borrowerName: tx.borrowerName,
+89:           borrowerPhone: tx.borrowerPhone,
+90:           equipmentDetails: tx.items.map(it => `${it.name} (${it.serialNumber})`).join(', '),
+91:           borrowDate: tx.borrowDate,
+92:           dueDate: tx.dueDate,
+93:           lat,
+94:           lng
+95:         };
+96:       });
+97:   }, [transactions, orgLatitude, orgLongitude]);
+98: 
+99:   // Leaflet map initialization for Admin and Staff
+100:   React.useEffect(() => {
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+--- STEP 197 (RUN_COMMAND) ---
+Created At: 2026-06-11T04:20:26Z
+Tool is running as a background task with task id: 8031ac53-3ecf-4bb8-a880-8e19330e30aa/task-197
+Task Description: node -e "const lines = require('fs').readFileSync('c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx', 'utf8').split('\n'); console.log(lines.findIndex(l => l.includes('overflow-x-auto border border-slate-150 rounded-xl')));"
+Task logs are available at: file:///C:/Users/sitha/.gemini/antigravity-ide/brain/8031ac53-3ecf-4bb8-a880-8e19330e30aa/.system_generated/tasks/task-197.log
+--- STEP 210 (VIEW_FILE) ---
+Created At: 2026-06-11T05:59:01Z
+Completed At: 2026-06-11T05:59:01Z
+File Path: `file:///c:/Users/sitha/HosxpProject/scratch.txt`
+Total Lines: 16
+Total Bytes: 21673
+Showing lines 1 to 16
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: {"step_index":47,"source":"MODEL","type":"PLANNER_RESPONSE","status":"DONE","created_at":"2026-06-11T02:25:05Z","thinking":"**Prioritizing Specific Tools**\n\nI'm now zeroing in on prioritizing the use of specialized tools, rather than relying on general-purpose ones. The immediate next step involves explicitly listing out any potentially related tools before I make a tool call. I'm focusing on improved planning to enhance tool use.\n\n\n","tool_calls":[{"name":"view_file","args":{"AbsolutePath":"\"c:\\\\Users\\\\sitha\\\\HosxpProject\\\\src\\\\components\\\\Dashboard.tsx\"","EndLine":"1450","StartLine":"1350","toolAction":"\"View Dashboard.tsx\"","toolSummary":"\"View Dashboard.tsx\""}}]}
+2: {"step_index":50,"source":"MODEL","type":"PLANNER_RESPONSE","status":"DONE","created_at":"2026-06-11T02:25:11Z","thinking":"**Prioritizing Tool Selection**\n\nI'm now zeroing in on prioritizing specific tools instead of resorting to general-purpose ones. The emphasis is now also on thoroughly listing related tools *before* making any tool calls, to ensure a complete perspective. This structured approach aims for more precise and effective tool usage.\n\n\n**Refining Tool Dependency**\n\nI'm now thinking I can only use a tool T from the set of tools available if other tools in the list are either more general or unavailable. I'm focusing on the conditionality of tool usage to improve the process.\n\n\n**Analyzing UI Discrepancies**\n\nI'm now comparing the provided code snippet to the visual representation. I am specifically noting differences between the expected display of recent transactions and what
+<truncated 18143 bytes>
+to general-purpose ones. The emphasis is now also on thoroughly listing related tools *before* making any tool calls, to ensure a complete perspective. This structured approach aims for more precise and effective tool usage.\n\n\n**Recovering Dashboard.tsx**\n\nI'm now focused on the challenge of recovering `Dashboard.tsx`, given the accidental deletion. The primary approach I am focusing on is extracting its content from `transcript.jsonl`. My task is to ascertain if the complete file was ever viewed. I am searching for instances of `\"name\":\"view_file\"` with the `AbsolutePath` set to `Dashboard.tsx` in the logs to understand if I can restore the file.\n\n\n**Reconstructing File Content**\n\nI've made a breakthrough! My analysis of `transcript.jsonl` indicates a crucial sequence of events. The `multi_replace_file_content` logs reveal the chunks I modified. The original `Recent Logs` were present in `TargetContent`. My next step is to use a node script to parse all `multi_replace_file_content` and `replace_file_content` responses. I'm also looking for the original file content from the `view_file` calls. There is also no git repository, but I'm investigating other possibilities. The user's `npm run dev` may have cached the transformed code.\n\n\n","tool_calls":[{"name":"run_command","args":{"CommandLine":"\"node -e \\\"const fs = require('fs'); const path = require('path'); const histDir = 'C:/Users/sitha/AppData/Roaming/Code/User/History'; const dirs = fs.readdirSync(histDir); let found = []; dirs.forEach(d => { try { const ePath = path.join(histDir, d, 'entries.json'); if (fs.existsSync(ePath)) { const data = fs.readFileSync(ePath, 'utf8'); if (data.includes('Dashboard.tsx')) { found.push(d); } } } catch(e){} }); console.log('Found in:', found);\\\"\"","Cwd":"\"c:\\\\Users\\\\sitha\\\\HosxpProject\"","WaitMsBeforeAsync":"2000","toolAction":"\"Search VSCode History correctly\"","toolSummary":"\"Search VSCode History\""}}]}
+16: 
+The above content shows the entire, complete file contents of the requested file.
+
+--- STEP 219 (RUN_COMMAND) ---
+Created At: 2026-06-11T07:25:04Z
+Completed At: 2026-06-11T07:25:06Z
+
+				The command completed successfully.
+				Output:
+				<truncated 48 lines>
+{"step_index":50,"source":"MODEL","type":"PLANNER_RESPONSE","status":"DONE","created_at":"2026-06-11T02:25:11Z","thinking":"**Prioritizing Tool Selection**\n\nI'm now zeroing in on prioritizing specific tools instead of resorting to general-purpose ones. The emphasis is now also on thoroughly listing related tools *before* making any tool calls, to ensure a complete perspective. This structured approach aims for more precise and effective tool usage.\n\n\n**Refining Tool Dependency**\n\nI'm now thinking I can only use a tool T from the set of tools available if other tools in the list are either more general or unavailable. I'm focusing on the conditionality of tool usage to improve the process.\n\n\n**Analyzing UI Discrepancies**\n\nI'm now comparing the provided code snippet to the visual representation. I am specifically noting differences between the expected display of recent transactions and what's present in the code. I'm focusing on discrepancies in the UI elements, like badges and links, to assess alignment. It seems that the styling is not yet fully matching the image provided.\n\n\n","tool_calls":[{"name":"view_file","args":{"AbsolutePath":"\"c:\\\\Users\\\\sitha\\\\HosxpProject\\\\src\\\\components\\\\Dashboard.tsx\"","EndLine":"2080","StartLine":"1980","toolAction":"\"View Dashboard.tsx around line 2008\"","toolSummary":"\"View Dashboard.tsx\""}}]}
+{"step_index":51,"source":"MODEL","type":"VIEW_FILE","status":"DONE","created_at":"2026-06-11T02:25:20Z","content":"Created At: 2026-06-11T02:25:20Z\nCompleted At: 2026-06-11T02:25:20Z\nFile Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`\nTotal Lines: 2143\nTotal Bytes: 127095\nShowing lines 1980 to 2080\nThe following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code
+<truncated 1764 bytes>
+.status === 'canceled' && (\n2050:                         <span className=\"px-2 py-0.5 bg-slate-50 text-slate-400 rounded-full font-bold text-[10px]\">\n2051:                           ยกเลิกสัญญา\n2052:                         </span>\n2053:                       )}\n2054:                     </div>\n2055:                     \n2056:                     {/* Print triggers */}\n2057:                     <div className=\"flex justify-end gap-1.5 text-[10px]\">\n2058:                       {tx.status === 'pending_payment' ? (\n2059:                         <button \n2060:                           onClick={() => onPayDeposit(tx)}\n2061:                           className=\"text-indigo-600 hover:text-indigo-800 font-bold underline transition-colors\"\n2062:                         >\n2063:                           รับเงิน\n2064:                         </button>\n2065:                       ) : (\n2066:                         <>\n2067:                           <button \n2068:                             onClick={() => onSelectTx(tx, 'borrow_agreement')}\n2069:                             className=\"text-slate-500 hover:text-slate-800 font-bold underline transition-colors\"\n2070:                           >\n2071:                             สัญญา\n2072:                           </button>\n2073:                           {tx.status === 'returned' && (\n2074:                             <button \n2075:                               onClick={() => onSelectTx(tx, 'return_receipt')}\n2076:                               className=\"text-emerald-600 hover:text-emerald-800 font-bold underline transition-colors\"\n2077:                             >\n2078:                               ใบคืน\n2079:                             </button>\n2080:                           )}\nThe above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.\n"}
+

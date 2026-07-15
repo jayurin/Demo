@@ -1,0 +1,997 @@
+{
+  "users": [
+    {
+      "id": "u-1",
+      "username": "admin",
+      "name": "มานพ มั่นรักษ์ (ผู้บริหารระบบ)",
+      "role": "admin",
+      "phone": "081-111-2222"
+    },
+    {
+      "id": "u-6",
+      "username": "pr",
+      "name": "สุพรรษา ใจดี (เจ้าหน้าที่ประชาสัมพันธ์)",
+      "role": "pr",
+      "phone": "084-333-5555"
+    },
+    {
+      "id": "u-2",
+      "username": "staff",
+      "name": "จุฑามาศ รักดี (เจ้าหน้าที่ศูนย์เครื่องมือ)",
+      "role": "staff",
+      "phone": "082-222-3333"
+    },
+    {
+      "id": "u-3",
+      "username": "finance",
+      "name": "พิมพ์ทิพย์ เงินทอง (เจ้าหน้าที่การเงิน)",
+      "role": "finance",
+      "phone": "083-333-4444"
+    },
+    {
+      "id": "u-4",
+      "username": "somchai",
+      "name": "สมชาย ใจงาม",
+      "role": "borrower",
+      "phone": "081-234-5678",
+      "citizenId": "3-4101-00123-45-6",
+      "address": "12/3 ม.2 ต.ด่านซ้าย อ.ด่านซ้าย จ.เลย 42120"
+    },
+    {
+      "id": "u-5",
+      "username": "saijai",
+      "name": "นางสายใจ ใฝ่ดี",
+      "role": "borrower",
+      "phone": "089-876-5432",
+      "citizenId": "3-4101-00987-65-4",
+      "address": "88 ต.ด่านซ้าย อ.ด่านซ้าย จ.เลย 42120"
+    }
+  ],
+  "equipment": [
+    {
+      "id": "EQ-MAT-01",
+      "name": "ที่นอนลมป้องกันแผลกดทับแบบลอน (Ripple Mattress)",
+      "type": "ที่นอนลม",
+      "description": "ระบบสลับลมบรรเทาแรงกดทับของร่างกาย ปรับแรงลมอัตโนมัติ ป้องกันผิวหนังอักเสบ",
+      "depositAmount": 1000,
+      "totalQty": 15,
+      "availableQty": 13,
+      "status": "active",
+      "imageUrl": "https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=600&q=80",
+      "items": [
+        {
+          "itemId": "EQ-MAT-01-001",
+          "serialNumber": "MAT-A101",
+          "itemStatus": "available",
+          "brand": "Apex",
+          "model": "Domus 2",
+          "price": 3500
+        },
+        {
+          "itemId": "EQ-MAT-01-002",
+          "serialNumber": "MAT-A102",
+          "itemStatus": "available",
+          "brand": "Apex",
+          "model": "Domus 2",
+          "price": 3500
+        },
+        {
+          "itemId": "EQ-MAT-01-003",
+          "serialNumber": "MAT-A103",
+          "itemStatus": "available",
+          "brand": "Apex",
+          "model": "Domus 2",
+          "price": 3500
+        },
+        {
+          "itemId": "EQ-MAT-01-004",
+          "serialNumber": "MAT-A104",
+          "itemStatus": "available",
+          "brand": "Apex",
+          "model": "Domus 2",
+          "price": 3500
+        },
+        {
+          "itemId": "EQ-MAT-01-005",
+          "serialNumber": "MAT-A105",
+          "itemStatus": "available",
+          "brand": "Apex",
+          "model": "Domus 2",
+          "price": 3500
+        },
+        {
+          "itemId": "EQ-MAT-01-006",
+          "serialNumber": "MAT-A106",
+          "itemStatus": "available",
+          "brand": "Apex",
+          "model": "Domus 2",
+          "price": 3500
+        },
+        {
+          "itemId": "EQ-MAT-01-007",
+          "serialNumber": "MAT-A107",
+          "itemStatus": "available",
+          "brand": "Apex",
+          "model": "Domus 2",
+          "price": 3500
+        },
+        {
+          "itemId": "EQ-MAT-01-008",
+          "serialNumber": "MAT-A108",
+          "itemStatus": "available",
+          "brand": "Excel",
+          "model": "Pro-10",
+          "price": 3200
+        },
+        {
+          "itemId": "EQ-MAT-01-009",
+          "serialNumber": "MAT-A109",
+          "itemStatus": "available",
+          "brand": "Excel",
+          "model": "Pro-10",
+          "price": 3200
+        },
+        {
+          "itemId": "EQ-MAT-01-010",
+          "serialNumber": "MAT-A110",
+          "itemStatus": "available",
+          "brand": "Excel",
+          "model": "Pro-10",
+          "price": 3200
+        },
+        {
+          "itemId": "EQ-MAT-01-011",
+          "serialNumber": "MAT-A111",
+          "itemStatus": "available",
+          "brand": "Excel",
+          "model": "Pro-10",
+          "price": 3200
+        },
+        {
+          "itemId": "EQ-MAT-01-012",
+          "serialNumber": "MAT-A112",
+          "itemStatus": "available",
+          "brand": "Excel",
+          "model": "Pro-10",
+          "price": 3200
+        },
+        {
+          "itemId": "EQ-MAT-01-013",
+          "serialNumber": "MAT-A113",
+          "itemStatus": "available",
+          "brand": "Excel",
+          "model": "Pro-10",
+          "price": 3200
+        },
+        {
+          "itemId": "EQ-MAT-01-014",
+          "serialNumber": "MAT-A114",
+          "itemStatus": "borrowed",
+          "brand": "Apex",
+          "model": "Domus 2",
+          "price": 3500
+        },
+        {
+          "itemId": "EQ-MAT-01-015",
+          "serialNumber": "MAT-A115",
+          "itemStatus": "repair",
+          "brand": "Apex",
+          "model": "Domus 2",
+          "price": 3500
+        }
+      ]
+    },
+    {
+      "id": "EQ-SUC-01",
+      "name": "เครื่องดูดเสมหะแบบพกพา (Portable Suction Machine)",
+      "type": "เครื่องดูดเสมหะ",
+      "description": "เครื่องดูดน้ำมูก เสลด และของเหลวในทางเดินหายใจ แรงดูดสม่ำเสมอ พกพาสะดวก",
+      "depositAmount": 1500,
+      "totalQty": 5,
+      "availableQty": 4,
+      "status": "active",
+      "imageUrl": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80",
+      "items": [
+        {
+          "itemId": "EQ-SUC-01-001",
+          "serialNumber": "SUC-B201",
+          "itemStatus": "available",
+          "brand": "Yuwell",
+          "model": "7E-A",
+          "price": 2800
+        },
+        {
+          "itemId": "EQ-SUC-01-002",
+          "serialNumber": "SUC-B202",
+          "itemStatus": "available",
+          "brand": "Yuwell",
+          "model": "7E-A",
+          "price": 2800
+        },
+        {
+          "itemId": "EQ-SUC-01-003",
+          "serialNumber": "SUC-B203",
+          "itemStatus": "available",
+          "brand": "Yuwell",
+          "model": "7E-A",
+          "price": 2800
+        },
+        {
+          "itemId": "EQ-SUC-01-004",
+          "serialNumber": "SUC-B204",
+          "itemStatus": "available",
+          "brand": "Folee",
+          "model": "H003",
+          "price": 2500
+        },
+        {
+          "itemId": "EQ-SUC-01-005",
+          "serialNumber": "SUC-B205",
+          "itemStatus": "borrowed",
+          "brand": "Yuwell",
+          "model": "7E-D",
+          "price": 3100
+        }
+      ]
+    },
+    {
+      "id": "EQ-OXY-05",
+      "name": "เครื่องผลิตออกซิเจน 5 ลิตร (Oxygen Concentrator 5L)",
+      "type": "เครื่องผลิตออกซิเจน",
+      "description": "อุปกรณ์สตรีมออกซิเจนบริสุทธิ์เพื่อดูแลภาวะทางเดินหายใจเรื้อรังที่บ้าน อัตราไหลสูง 5 ลิตร/นาที",
+      "depositAmount": 5000,
+      "totalQty": 8,
+      "availableQty": 5,
+      "status": "active",
+      "imageUrl": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80",
+      "items": [
+        {
+          "itemId": "EQ-OXY-05-001",
+          "serialNumber": "OXY-C301",
+          "itemStatus": "borrowed",
+          "brand": "Yuwell",
+          "model": "8F-5AW",
+          "price": 18000
+        },
+        {
+          "itemId": "EQ-OXY-05-002",
+          "serialNumber": "OXY-C302",
+          "itemStatus": "available",
+          "brand": "Yuwell",
+          "model": "8F-5AW",
+          "price": 18000
+        },
+        {
+          "itemId": "EQ-OXY-05-003",
+          "serialNumber": "OXY-C303",
+          "itemStatus": "repair",
+          "brand": "Owgels",
+          "model": "OZ-5-01NW0",
+          "price": 16500
+        },
+        {
+          "itemId": "EQ-OXY-05-004",
+          "serialNumber": "OXY-C304",
+          "itemStatus": "available",
+          "brand": "Yuwell",
+          "model": "8F-5AW",
+          "price": 18000
+        },
+        {
+          "itemId": "EQ-OXY-05-005",
+          "serialNumber": "OXY-C305",
+          "itemStatus": "available",
+          "brand": "Owgels",
+          "model": "OZ-5-01NW0",
+          "price": 16500
+        },
+        {
+          "itemId": "EQ-OXY-05-006",
+          "serialNumber": "OXY-C306",
+          "itemStatus": "available",
+          "brand": "Yuwell",
+          "model": "8F-5AW",
+          "price": 18000
+        },
+        {
+          "itemId": "EQ-OXY-05-007",
+          "serialNumber": "OXY-C307",
+          "itemStatus": "available",
+          "brand": "Yuwell",
+          "model": "8F-5AW",
+          "price": 18000
+        },
+        {
+          "itemId": "EQ-OXY-05-008",
+          "serialNumber": "OXY-C308",
+          "itemStatus": "borrowed",
+          "brand": "Owgels",
+          "model": "OZ-5-01NW0",
+          "price": 16500
+        }
+      ]
+    },
+    {
+      "id": "EQ-WCH-01",
+      "name": "รถเข็นนั่งผู้ป่วยพับได้เกรดพรีเมียม (Wheelchair)",
+      "type": "รถเข็นนั่ง",
+      "description": "รถเข็นคนพิการและผู้สูงอายุ โครงรถน้ำหนักเบา พับพกพาสะดวก ทนทานสูง",
+      "depositAmount": 1000,
+      "totalQty": 12,
+      "availableQty": 10,
+      "status": "active",
+      "imageUrl": "https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=600&q=80",
+      "items": [
+        {
+          "itemId": "EQ-WCH-01-001",
+          "serialNumber": "WCH-D401",
+          "itemStatus": "borrowed",
+          "brand": "Matsunaga",
+          "model": "MV-1",
+          "price": 9500
+        },
+        {
+          "itemId": "EQ-WCH-01-002",
+          "serialNumber": "WCH-D402",
+          "itemStatus": "available",
+          "brand": "Matsunaga",
+          "model": "MV-1",
+          "price": 9500
+        },
+        {
+          "itemId": "EQ-WCH-01-003",
+          "serialNumber": "WCH-D403",
+          "itemStatus": "available",
+          "brand": "Matsunaga",
+          "model": "MV-1",
+          "price": 9500
+        },
+        {
+          "itemId": "EQ-WCH-01-004",
+          "serialNumber": "WCH-D404",
+          "itemStatus": "available",
+          "brand": "Matsunaga",
+          "model": "MV-1",
+          "price": 9500
+        },
+        {
+          "itemId": "EQ-WCH-01-005",
+          "serialNumber": "WCH-D405",
+          "itemStatus": "available",
+          "brand": "Karma",
+          "model": "Ergo Lite",
+          "price": 12000
+        },
+        {
+          "itemId": "EQ-WCH-01-006",
+          "serialNumber": "WCH-D406",
+          "itemStatus": "available",
+          "brand": "Karma",
+          "model": "Ergo Lite",
+          "price": 12000
+        },
+        {
+          "itemId": "EQ-WCH-01-007",
+          "serialNumber": "WCH-D407",
+          "itemStatus": "available",
+          "brand": "Karma",
+          "model": "Ergo Lite",
+          "price": 12000
+        },
+        {
+          "itemId": "EQ-WCH-01-008",
+          "serialNumber": "WCH-D408",
+          "itemStatus": "available",
+          "brand": "Karma",
+          "model": "Ergo Lite",
+          "price": 12000
+        },
+        {
+          "itemId": "EQ-WCH-01-009",
+          "serialNumber": "WCH-D409",
+          "itemStatus": "available",
+          "brand": "Matsunaga",
+          "model": "MV-1",
+          "price": 9500
+        },
+        {
+          "itemId": "EQ-WCH-01-010",
+          "serialNumber": "WCH-D410",
+          "itemStatus": "available",
+          "brand": "Matsunaga",
+          "model": "MV-1",
+          "price": 9500
+        },
+        {
+          "itemId": "EQ-WCH-01-011",
+          "serialNumber": "WCH-D411",
+          "itemStatus": "repair",
+          "brand": "Karma",
+          "model": "Ergo Lite",
+          "price": 12000
+        },
+        {
+          "itemId": "EQ-WCH-01-012",
+          "serialNumber": "WCH-D412",
+          "itemStatus": "available",
+          "brand": "Karma",
+          "model": "Ergo Lite",
+          "price": 12000
+        }
+      ]
+    },
+    {
+      "id": "EQ-PSG-01",
+      "name": "เกจ์วัดแรงดันออกซิเจน (Pressure Gauge with Humidifier Bottle)",
+      "type": "Presure Gauge",
+      "description": "เกจ์ควบคุมแรงดันท่อก๊าซออกซิเจน มาพร้อมกระปุกทำความชื้นและหน้าปัดเข็มวัดละเอียดสูง",
+      "depositAmount": 500,
+      "totalQty": 10,
+      "availableQty": 10,
+      "status": "active",
+      "items": [
+        {
+          "itemId": "EQ-PSG-01-001",
+          "serialNumber": "PSG-E501",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-PSG-01-002",
+          "serialNumber": "PSG-E502",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-PSG-01-003",
+          "serialNumber": "PSG-E503",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-PSG-01-004",
+          "serialNumber": "PSG-E504",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-PSG-01-005",
+          "serialNumber": "PSG-E505",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-PSG-01-006",
+          "serialNumber": "PSG-E506",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-PSG-01-007",
+          "serialNumber": "PSG-E507",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-PSG-01-008",
+          "serialNumber": "PSG-E508",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-PSG-01-009",
+          "serialNumber": "PSG-E509",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-PSG-01-010",
+          "serialNumber": "PSG-E510",
+          "itemStatus": "available"
+        }
+      ]
+    },
+    {
+      "id": "EQ-OXL-01",
+      "name": "ถังออกซิเจนขนาดใหญ่ (Large 40L / 6m³ Steel Cylinder)",
+      "type": "ถังออกซิเจนขนาดใหญ่",
+      "description": "ท่อก๊าซเหล็กแกร่งทนแรงดันสูง ความจุ 40 ลิตร สำหรับบริการออกซิเจนให้ผู้ป่วยภาวะวิกฤต",
+      "depositAmount": 2000,
+      "totalQty": 5,
+      "availableQty": 5,
+      "status": "active",
+      "items": [
+        {
+          "itemId": "EQ-OXL-01-001",
+          "serialNumber": "OXL-F601",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-OXL-01-002",
+          "serialNumber": "OXL-F602",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-OXL-01-003",
+          "serialNumber": "OXL-F603",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-OXL-01-004",
+          "serialNumber": "OXL-F604",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-OXL-01-005",
+          "serialNumber": "OXL-F605",
+          "itemStatus": "available"
+        }
+      ]
+    },
+    {
+      "id": "EQ-OXS-01",
+      "name": "ถังออกซิเจนขนาดเล็กพกพา (Small 0.5m³ Cylinder Bedside)",
+      "type": "ถังออกซิเจนขนาดเล็ก",
+      "description": "ถังแก๊สออกซิเจนขนาดเล็กพกพาง่าย น้ำหนักเบา สำหรับขนย้ายคนไข้พกพาสัญจรนอกสถานที่",
+      "depositAmount": 1000,
+      "totalQty": 8,
+      "availableQty": 8,
+      "status": "active",
+      "items": [
+        {
+          "itemId": "EQ-OXS-01-001",
+          "serialNumber": "OXS-G701",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-OXS-01-002",
+          "serialNumber": "OXS-G702",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-OXS-01-003",
+          "serialNumber": "OXS-G703",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-OXS-01-004",
+          "serialNumber": "OXS-G704",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-OXS-01-005",
+          "serialNumber": "OXS-G705",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-OXS-01-006",
+          "serialNumber": "OXS-G706",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-OXS-01-007",
+          "serialNumber": "OXS-G707",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-OXS-01-008",
+          "serialNumber": "OXS-G708",
+          "itemStatus": "available"
+        }
+      ]
+    },
+    {
+      "id": "EQ-NEB-01",
+      "name": "ชุดพ่นยาละอองขยายหลอดลม (Nebulizer Kit)",
+      "type": "ชุดพ่นยา",
+      "description": "เครื่องปั๊มอัดแรงดันอากาศทำละอองยาขนาดฝอยละเอียด สำหรับหอบหืดและถุงลมโป่งพอง",
+      "depositAmount": 800,
+      "totalQty": 6,
+      "availableQty": 6,
+      "status": "active",
+      "items": [
+        {
+          "itemId": "EQ-NEB-01-001",
+          "serialNumber": "NEB-H801",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-NEB-01-002",
+          "serialNumber": "NEB-H802",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-NEB-01-003",
+          "serialNumber": "NEB-H803",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-NEB-01-004",
+          "serialNumber": "NEB-H804",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-NEB-01-005",
+          "serialNumber": "NEB-H805",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-NEB-01-006",
+          "serialNumber": "NEB-H806",
+          "itemStatus": "available"
+        }
+      ]
+    },
+    {
+      "id": "EQ-BED-01",
+      "name": "เตียงปรับระดับไฟฟ้าและไฮดรอลิก 3 ไก (Medical Bed)",
+      "type": "เตียงปรับระดับ",
+      "description": "เตียงผู้ป่วยระยะยาวปรับพิงหลัง-งอเข่า-ปรับความสูงต่ำได้สะดวกพร้อมราวกั้นเตียงนิรภัย",
+      "depositAmount": 3000,
+      "totalQty": 10,
+      "availableQty": 7,
+      "status": "active",
+      "imageUrl": "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
+      "items": [
+        {
+          "itemId": "EQ-BED-01-001",
+          "serialNumber": "BED-I901",
+          "itemStatus": "borrowed",
+          "brand": "Hillrom",
+          "model": "Centuris Pro",
+          "price": 45000
+        },
+        {
+          "itemId": "EQ-BED-01-002",
+          "serialNumber": "BED-I902",
+          "itemStatus": "borrowed",
+          "brand": "Hillrom",
+          "model": "Centuris Pro",
+          "price": 45000
+        },
+        {
+          "itemId": "EQ-BED-01-003",
+          "serialNumber": "BED-I903",
+          "itemStatus": "repair",
+          "brand": "Hillrom",
+          "model": "Centuris Pro",
+          "price": 45000
+        },
+        {
+          "itemId": "EQ-BED-01-004",
+          "serialNumber": "BED-I904",
+          "itemStatus": "available",
+          "brand": "Hillrom",
+          "model": "Centuris Pro",
+          "price": 45000
+        },
+        {
+          "itemId": "EQ-BED-01-005",
+          "serialNumber": "BED-I905",
+          "itemStatus": "available",
+          "brand": "Steris",
+          "model": "M-300",
+          "price": 38000
+        },
+        {
+          "itemId": "EQ-BED-01-006",
+          "serialNumber": "BED-I906",
+          "itemStatus": "available",
+          "brand": "Steris",
+          "model": "M-300",
+          "price": 38000
+        },
+        {
+          "itemId": "EQ-BED-01-007",
+          "serialNumber": "BED-I907",
+          "itemStatus": "available",
+          "brand": "Steris",
+          "model": "M-300",
+          "price": 38000
+        },
+        {
+          "itemId": "EQ-BED-01-008",
+          "serialNumber": "BED-I908",
+          "itemStatus": "available",
+          "brand": "Hillrom",
+          "model": "Centuris Pro",
+          "price": 45000
+        },
+        {
+          "itemId": "EQ-BED-01-009",
+          "serialNumber": "BED-I909",
+          "itemStatus": "available",
+          "brand": "Steris",
+          "model": "M-300",
+          "price": 38000
+        },
+        {
+          "itemId": "EQ-BED-01-010",
+          "serialNumber": "BED-I910",
+          "itemStatus": "available",
+          "brand": "Hillrom",
+          "model": "Centuris Pro",
+          "price": 45000
+        }
+      ]
+    },
+    {
+      "id": "EQ-CYC-01",
+      "name": "จักรยานออกกำลังกายมินิ กายภาพบำบัดฟื้นฟู (Active Mini Exercise Bike)",
+      "type": "จักรยานออกกำลังกายมินิ",
+      "description": "ชุดปั่นทำกายภาพบำบัดกล้ามเนื้อพยุงตัวฟื้นพลังกล้ามเนื้อขาและแขนผู้ป่วยติดเตียงติดเก้าอี้พักผ่อน",
+      "depositAmount": 600,
+      "totalQty": 6,
+      "availableQty": 6,
+      "status": "active",
+      "items": [
+        {
+          "itemId": "EQ-CYC-01-001",
+          "serialNumber": "CYC-J101",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-CYC-01-002",
+          "serialNumber": "CYC-J102",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-CYC-01-003",
+          "serialNumber": "CYC-J103",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-CYC-01-004",
+          "serialNumber": "CYC-J104",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-CYC-01-005",
+          "serialNumber": "CYC-J105",
+          "itemStatus": "available"
+        },
+        {
+          "itemId": "EQ-CYC-01-006",
+          "serialNumber": "CYC-J106",
+          "itemStatus": "available"
+        }
+      ]
+    }
+  ],
+  "transactions": [
+    {
+      "id": "BR-2026-0001",
+      "borrowerId": "u-4",
+      "borrowerName": "สมชาย ใจงาม",
+      "borrowerPhone": "081-234-5678",
+      "borrowerCitizenId": "3-4101-00123-45-6",
+      "patientName": "ร้อยตรี ปราโมทย์ ใจงาม",
+      "patientRelation": "บิดา",
+      "staffId": "u-2",
+      "staffName": "จุฑามาศ รักดี",
+      "items": [
+        {
+          "equipmentId": "EQ-BED-01",
+          "itemId": "EQ-BED-01-001",
+          "name": "เตียงผู้ป่วยไฮดรอลิก 3 ไก",
+          "serialNumber": "BED3P-2601",
+          "deposit": 3000
+        },
+        {
+          "equipmentId": "EQ-OXY-05",
+          "itemId": "EQ-OXY-05-001",
+          "name": "เครื่องผลิตออกซิเจน 5 ลิตร",
+          "serialNumber": "OXY5L-3101",
+          "deposit": 5000
+        }
+      ],
+      "borrowDate": "2026-05-01",
+      "dueDate": "2026-06-01",
+      "status": "borrowed",
+      "depositPaid": 8000,
+      "depositStatus": "paid",
+      "financeReceiptNo": "REC-2026-0102",
+      "financeStaffId": "u-3",
+      "financeStaffName": "พิมพ์ทิพย์ เงินทอง"
+    },
+    {
+      "id": "BR-2026-0002",
+      "borrowerId": "u-5",
+      "borrowerName": "นางสายใจ ใฝ่ดี",
+      "borrowerPhone": "089-876-5432",
+      "borrowerCitizenId": "3-4101-00987-65-4",
+      "patientName": "นางใยดี สุขใจ",
+      "patientRelation": "มารดา",
+      "staffId": "u-2",
+      "staffName": "จุฑามาศ รักดี",
+      "items": [
+        {
+          "equipmentId": "EQ-WCH-01",
+          "itemId": "EQ-WCH-01-001",
+          "name": "รถเข็นผู้ป่วยพับได้เกรดพรีเมียม",
+          "serialNumber": "WCHPH-4501",
+          "deposit": 1000
+        }
+      ],
+      "borrowDate": "2026-05-15",
+      "dueDate": "2026-11-15",
+      "status": "borrowed",
+      "depositPaid": 1000,
+      "depositStatus": "paid",
+      "financeReceiptNo": "REC-2026-0115",
+      "financeStaffId": "u-3",
+      "financeStaffName": "พิมพ์ทิพย์ เงินทอง"
+    },
+    {
+      "id": "BR-2026-0003",
+      "borrowerId": "u-4",
+      "borrowerName": "สมชาย ใจงาม",
+      "borrowerPhone": "081-234-5678",
+      "borrowerCitizenId": "3-4101-00123-45-6",
+      "patientName": "ร้อยตรี ปราโมทย์ ใจงาม",
+      "patientRelation": "บิดา",
+      "staffId": "u-2",
+      "staffName": "จุฑามาศ รักดี",
+      "items": [
+        {
+          "equipmentId": "EQ-MAT-01",
+          "itemId": "EQ-MAT-01-014",
+          "name": "ที่นอนลมป้องกันแผลกดทับแบบลอน",
+          "serialNumber": "MATRL-5514",
+          "deposit": 1000
+        }
+      ],
+      "borrowDate": "2026-05-20",
+      "dueDate": "2026-06-20",
+      "status": "pending_payment",
+      "depositPaid": 0,
+      "depositStatus": "pending"
+    },
+    {
+      "id": "BR-2026-0004",
+      "borrowerId": "u-5",
+      "borrowerName": "นางสายใจ ใฝ่ดี",
+      "borrowerPhone": "089-876-5432",
+      "borrowerCitizenId": "3-4101-00987-65-4",
+      "patientName": "นางใยดี สุขใจ",
+      "patientRelation": "มารดา",
+      "staffId": "u-2",
+      "staffName": "จุฑามาศ รักดี",
+      "items": [
+        {
+          "equipmentId": "EQ-SUC-01",
+          "itemId": "EQ-SUC-01-005",
+          "name": "เครื่องดูดเสมหะแบบพกพา",
+          "serialNumber": "SUCPT-9005",
+          "deposit": 1500
+        }
+      ],
+      "borrowDate": "2026-04-10",
+      "dueDate": "2026-05-10",
+      "returnDate": "2026-05-09",
+      "status": "returned",
+      "depositPaid": 1500,
+      "depositStatus": "refunded",
+      "financeReceiptNo": "REC-2026-0099",
+      "financeStaffId": "u-3",
+      "financeStaffName": "พิมพ์ทิพย์ เงินทอง",
+      "conditionAtReturn": "good",
+      "fineAmount": 0,
+      "refundAmount": 1500,
+      "refundReceiptNo": "REF-2026-0021"
+    },
+    {
+      "id": "BR-2026-0005",
+      "borrowerId": "u-4",
+      "borrowerName": "สมชาย ใจงาม",
+      "borrowerPhone": "081-234-5678",
+      "borrowerCitizenId": "3-4101-00123-45-6",
+      "patientName": "ร้อยตรี ปราโมทย์ ใจงาม",
+      "patientRelation": "บิดา",
+      "staffId": "u-2",
+      "staffName": "จุฑามาศ รักดี",
+      "items": [
+        {
+          "equipmentId": "EQ-BED-01",
+          "itemId": "EQ-BED-01-002",
+          "name": "เตียงผู้ป่วยไฮดรอลิก 3 ไก",
+          "serialNumber": "BED3P-2602",
+          "deposit": 3000
+        }
+      ],
+      "borrowDate": "2026-04-01",
+      "dueDate": "2026-05-01",
+      "returnDate": "2026-05-02",
+      "status": "returned",
+      "depositPaid": 3000,
+      "depositStatus": "fined_deducted",
+      "financeReceiptNo": "REC-2026-0050",
+      "financeStaffId": "u-3",
+      "financeStaffName": "พิมพ์ทิพย์ เงินทอง",
+      "conditionAtReturn": "damaged_minor",
+      "fineAmount": 500,
+      "fineDetails": "ราวกั้นมีรอยพับ งอเล็กน้อย",
+      "refundAmount": 2500,
+      "refundReceiptNo": "REF-2026-0011"
+    }
+  ],
+  "payments": [
+    {
+      "id": "REC-2026-0102",
+      "borrowId": "BR-2026-0001",
+      "borrowerName": "สมชาย ใจงาม",
+      "type": "deposit_payment",
+      "amount": 8000,
+      "date": "2026-05-01",
+      "staffId": "u-3",
+      "staffName": "พิมพ์ทิพย์ เงินทอง",
+      "receiptNo": "REC-2026-0102",
+      "paymentMethod": "transfer",
+      "notes": "รับเงินมัดจำเตียงและเครื่องผลิตออกซิเจน"
+    },
+    {
+      "id": "REC-2026-0115",
+      "borrowId": "BR-2026-0002",
+      "borrowerName": "นางสายใจ ใฝ่ดี",
+      "type": "deposit_payment",
+      "amount": 1000,
+      "date": "2026-05-15",
+      "staffId": "u-3",
+      "staffName": "พิมพ์ทิพย์ เงินทอง",
+      "receiptNo": "REC-2026-0115",
+      "paymentMethod": "cash",
+      "notes": "รับเงินมัดจำรถเข็น"
+    },
+    {
+      "id": "REC-2026-0099",
+      "borrowId": "BR-2026-0004",
+      "borrowerName": "นางสายใจ ใฝ่ดี",
+      "type": "deposit_payment",
+      "amount": 1500,
+      "date": "2026-04-10",
+      "staffId": "u-3",
+      "staffName": "พิมพ์ทิพย์ เงินทอง",
+      "receiptNo": "REC-2026-0099",
+      "paymentMethod": "transfer",
+      "notes": "มัดจำเครื่องดูดเสมหะแบบพกพา"
+    },
+    {
+      "id": "REF-2026-0021",
+      "borrowId": "BR-2026-0004",
+      "borrowerName": "นางสายใจ ใฝ่ดี",
+      "type": "deposit_refund",
+      "amount": 1500,
+      "date": "2026-05-09",
+      "staffId": "u-3",
+      "staffName": "พิมพ์ทิพย์ เงินทอง",
+      "receiptNo": "REF-2026-0021",
+      "paymentMethod": "transfer",
+      "notes": "คืนเงินมัดจำครบจำนวน อุปกรณ์สภาพเรียบร้อย"
+    },
+    {
+      "id": "REC-2026-0050",
+      "borrowId": "BR-2026-0005",
+      "borrowerName": "สมชาย ใจงาม",
+      "type": "deposit_payment",
+      "amount": 3000,
+      "date": "2026-04-01",
+      "staffId": "u-3",
+      "staffName": "พิมพ์ทิพย์ เงินทอง",
+      "receiptNo": "REC-2026-0050",
+      "paymentMethod": "cash",
+      "notes": "มัดจำเตียงผู้ป่วยไฮดรอลิก 3 ไก"
+    },
+    {
+      "id": "REF-2026-0011",
+      "borrowId": "BR-2026-0005",
+      "borrowerName": "สมชาย ใจงาม",
+      "type": "compound",
+      "amount": 2500,
+      "date": "2026-05-02",
+      "staffId": "u-3",
+      "staffName": "พิมพ์ทิพย์ เงินทอง",
+      "receiptNo": "REF-2026-0011",
+      "paymentMethod": "cash",
+      "notes": "คืนเงินมัดจำหลังจากหักค่าปรับความเสียหายเล็กน้อย 500 บาท (คืน 2500 บาท)"
+    }
+  ],
+  "settings": {
+    "systemName": "ศูนย์ยืมคืนอุปกรณ์ทางการแพทย์ระยะยาวที่บ้าน",
+    "systemLogo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAACXBIWXMAAA7EAAAOxAGVKw4bAAADAFBMVEVHcEz//39/f3+qqv8uJBNnhHWJmUHNvjy3xlTZxkFgSSVwakO2sWizr12SiV/OwF3Ds2qanmPEuUtmZsyUnJS5tDKfqFyurqvHulGzsWDr3pG3pjaRtI22s4GqVVXO0EW3vlm4qkmssFObm5uem2tqdzefpKRwdU2lnmO2tWOjpEjBuUWrpoiipGGStKTSvTu+sYW3tGKUlGqpo0u7s0WRinTPw0uwrpi2tUV7e2JmiLsA/wCUf/+Jf1gBIYINZrIOZ7cCJIICJH4KX58JW50PZKUMYaQRZ6wLX6cQaLEMVpwBQZYRZqcFBAQOZK0GO5FvsM4BIH5YlqhzuNUFNo0CKIULXaVwtNEWZ7Bam60MYqxyqsUGSJgEMYkWYawSabkLUJpforoHH2IDLIdtmrXz3yVpm65YkadcnLYgX5v64ykMDRlbkKBvrsttortVh5x3ucpjkKwVL1Fnp8bm8OTq9ugYVpDPzTloq8k2V3bs4icrSW9ih58MUJBThI/v2i8IDTbk3Chbj5Tj1y4uRWArYIhuqb+SlolCRz8RLmz55yZympW5vjzl69xWeGvqvhGIx9Ty++6Ozt3s5it3tM5MeI8S0+Db2DpkqL51tMd3sM3azyzNxzWU1uN4vtfm0UJmho8eEgoPP4iGwdzj4DsUSo7w4kx4jlV0kXMhIi/t4zwAHXQGJXhxemqipUTu2jfrxCB0sMSg4u1rWDpHUT4XPnIkOVBZe4+msT/w22qMllylqkHfzWRLb42d2+UHFEyJiW0Q2+rsziqCudCEijRCY4Ly43E1OC/m6suo5e5vqLlDaGh6wtxzr7mo3edZc0ywlzRHOibAwKWplmTa4LzUqivYxW+hs2OjijZPanZ04NxNaVlsg1j574jw1lKGs8nIzbc8Z3zQxlOusJrbzJBc3uTktiFgeU9DXGJ1p6Wax8VRY0e8p2eJcj43WGeGZi+Hxs4PIkufeimjp4uKfFBlZ2h3gkOJpaHY1VFa1Nu8tJCgvXGHva3G9fjC5eLN3MLhKQAqAAAAPnRSTlMAAgID/v79/v7+/v6ac/74/f74BR/+/Ubkgf7+/psD/v7+5hJk/jD9Sqb+91+Y/vHQwzfW8iOqdeIfDwEMYocOvmwAAAWoaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNrZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pgo8eDp4bXBtZXRhIHhtbG5zOng9J2Fkb2JlOm5zOm1ldGEvJz4KPHJkZjpSREYgeG1sbnM6cmRmPSdodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjJz4KCiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0nJwogIHhtbG5zOkF0dHJpYj0naHR0cDovL25zLmF0dHJpYnV0aW9uLmNvbS9hZHMvMS4wLyc+CiAgPEF0dHJpYjpBZHM+CiAgIDxyZGY6U2VxPgogICAgPHJkZjpsaSByZGY6cGFyc2VUeXBlPSdSZXNvdXJjZSc+CiAgICAgPEF0dHJpYjpDcmVhdGVkPjIwMjYtMDYtMDU8L0F0dHJpYjpDcmVhdGVkPgogICAgIDxBdHRyaWI6RGF0YT57JnF1b3Q7ZG9jJnF1b3Q7OiZxdW90O0RBSExzQlRwNTNBJnF1b3Q7LCZxdW90O3VzZXImcXVvdDs6JnF1b3Q7VUFGeGhqS3hDZjQmcXVvdDssJnF1b3Q7YnJhbmQmcXVvdDs6JnF1b3Q7QkFHTlVUcHBaTVEmcXVvdDt9PC9BdHRyaWI6RGF0YT4KICAgICA8QXR0cmliOkV4dElkPjQ4OGNlODI1LWU0YjktNDVhMC05NzdkLTg1N2ExMTFlOGY4MjwvQXR0cmliOkV4dElkPgogICAgIDxBdHRyaWI6RmJJZD41MjUyNjU5MTQxNzk1ODA8L0F0dHJpYjpGYklkPgogICAgIDxBdHRyaWI6VG91Y2hUeXBlPjI8L0F0dHJpYjpUb3VjaFR5cGU+CiAgICA8L3JkZjpsaT4KICAgPC9yZGY6U2VxPgogIDwvQXR0cmliOkFkcz4KIDwvcmRmOkRlc2NyaXB0aW9uPgoKIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PScnCiAgeG1sbnM6ZGM9J2h0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvJz4KICA8ZGM6dGl0bGU+CiAgIDxyZGY6QWx0PgogICAgPHJkZjpsaSB4bWw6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",
+    "contractTerms": "1. ผู้ยืมต้องหมั่นดูแลทำความสะอาดอุปกรณ์ให้อยู่ในสภาพพร้อมใช้งานเสมอ และระวังรักษาความเสียหาย\n2. กรณีส่งคืนหลังจากวันครบกำหนด หรืออุปกรณ์ชำรุดเสียหาย โรงพยาบาลจะพิจารณาหักค่าปรับตามสมควรจากเงินค่ามัดจำ\n3. ห้ามผู้ยืมนำอุปกรณ์นี้ไปจำหน่าย ให้ผู้อื่นยืมต่อ หรือใช้ในเชิงพาณิชย์เป็นเด็ดขาด\n4. เมื่อได้รับการแจ้งเตือนก่อนวันหมดความยืม 7 วัน ผู้ยืมสามารถแจ้งความประสงค์ขยายสัญญาที่ศูนย์ยืมคืนฯ",
+    "paperSize": "A4",
+    "orgLatitude": 17.272183,
+    "orgLongitude": 101.127814
+  }
+}

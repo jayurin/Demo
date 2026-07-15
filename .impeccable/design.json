@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-04T14:44:00Z",
+  "title": "Design System: HosxpProject",
+  "extensions": {
+    "colorMeta": {
+      "forest-primary": { "role": "primary", "displayName": "Forest Green", "canonical": "#2e632e", "tonalRamp": ["#183018", "#224922", "#2e632e", "#3a7d3a", "#559d55", "#7fbc7f", "#aed8ae", "#d8eed8", "#f0f7f0"] },
+      "earth-bg": { "role": "neutral", "displayName": "Earth Background", "canonical": "#faf7f4", "tonalRamp": ["#352820", "#4a3830", "#624c3e", "#7d6050", "#967660", "#b09478", "#c9b49a", "#dfd0be", "#f0e9e0", "#faf7f4"] },
+      "terra-alert": { "role": "tertiary", "displayName": "Terra Alert", "canonical": "#c95e22", "tonalRamp": ["#321305", "#552209", "#7a3210", "#a04518", "#c95e22", "#e07840", "#ec9a6c", "#f4c0a1", "#fae2d6", "#fdf4f0"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headlines only." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles." },
+      "body": { "displayName": "Body", "purpose": "General reading text." }
+    },
+    "shadows": [
+      { "name": "hover-lift", "value": "0 4px 12px rgba(46, 99, 46, 0.15)", "purpose": "Lift interactive elements on hover." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action button. Soft and friendly.",
+      "html": "<button class=\"ds-btn-primary\">ยืนยันข้อมูล</button>",
+      "css": ".ds-btn-primary { background: #2e632e; color: #fffdf9; padding: 10px 24px; font-weight: 500; font-family: 'Sarabun', 'Kanit', sans-serif; border: none; border-radius: 9999px; transition: background 0.2s, transform 0.2s, box-shadow 0.2s; cursor: pointer; } .ds-btn-primary:hover { background: #224922; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(46, 99, 46, 0.15); }"
+    },
+    {
+      "name": "Data Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Standard container for content.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">ข้อมูลการยืม</h3><p class=\"ds-card-text\">เตียงผู้ป่วยไฮดรอลิก</p></div>",
+      "css": ".ds-card { background: #fffdf9; border-radius: 12px; padding: 24px; border: 1px solid #dfd0be; } .ds-card-title { font-size: 1.1rem; font-weight: 600; color: #352820; margin-top: 0; margin-bottom: 8px; font-family: 'Sarabun', 'Kanit', sans-serif; } .ds-card-text { font-size: 1rem; color: #7d6050; margin: 0; font-family: 'Sarabun', 'Kanit', sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Modern Sanctuary",
+    "overview": "ระบบนี้นำเสนอสภาพแวดล้อมที่ปลอดภัย ทันสมัย และสบายตา โดยขจัดความรู้สึกซับซ้อน อึดอัด หรือทึบตันแบบระบบซอฟต์แวร์โรงพยาบาลยุคเก่าทิ้งไปทั้งหมด พื้นหลังใช้โทนสี Earth Tone ที่ให้ความรู้สึกเยียวยาและเป็นมิตร จับคู่กับการออกแบบที่แบนราบ (Flat by Default) เพื่อลดสิ่งรบกวนทางสายตา ข้อมูลถูกจัดเรียงอย่างสะอาดตา พร้อมกับการใช้ปุ่มและกล่องข้อความแบบโค้งมน (Soft & Friendly) ที่เข้าถึงง่าย ไม่น่ากลัว",
+    "keyCharacteristics": [
+      "Calm & Professional: อบอุ่น สบายตา แต่ยังคงความน่าเชื่อถือ",
+      "Soft & Friendly: โครงสร้างขอบโค้งมน ไร้ขอบคมที่แข็งกระด้าง",
+      "Intentional Restraint: เรียบง่าย แบนราบ (Flat) ใช้เงาหรือมิติเมื่อจำเป็นเท่านั้น"
+    ],
+    "rules": [
+      { "name": "The Earth Baseline Rule", "body": "ห้ามใช้พื้นหลังสีขาวบริสุทธิ์ (#FFFFFF) เป็นพื้นที่ส่วนใหญ่ ให้ใช้โทน Earth Surface หรือ Earth Background เสมอ เพื่อลดความล้าของสายตา", "section": "colors" },
+      { "name": "The Readable Weight Rule", "body": "ความหนาของตัวอักษรแบบ Bold ให้จำกัดที่ 600-700 เพื่อไม่ให้เนื้อหาที่เขียนด้วยภาษาไทยดูล้นหรือเบียดกันเกินไป", "section": "typography" }
+    ],
+    "dos": [
+      "Do ใช้ระยะห่าง (Spacing) ให้โปร่งสบาย เพื่อความกระจ่างชัดของข้อมูล (Effortless Clarity)",
+      "Do ใช้ความโค้งมน (Rounded) ในส่วนต่างๆ อย่างสม่ำเสมอ เพื่อให้เกิดความรู้สึก Soft & Friendly อย่างเป็นรูปธรรม",
+      "Do ใส่ Micro-animations เฉพาะตอนเกิด State changes เช่น Hover หรือ Focus ให้ดูมีชีวิตชีวาแบบพอดี"
+    ],
+    "donts": [
+      "Don't ทำดีไซน์ระบบราชการยุคเก่า ห้ามใช้ขอบคม สี่เหลี่ยมแข็งๆ ทื่อๆ หรือสีฉูดฉาดแบบผิดธรรมชาติ",
+      "Don't จัดองค์ประกอบหน้าจอให้ยัดเยียดหรือดูอัดแน่นเกินไป (Cluttered)",
+      "Don't ใช้เส้นขอบแบบแถบสี (Side-stripe borders) ด้านซ้ายหรือขวาในการ์ด ซึ่งเป็นแพทเทิร์น AI ที่เชยและล้าสมัย",
+      "Don't ซ้อนการ์ดลงในการ์ด (Nested cards) แบบซ้ำๆ จำเจเด็ดขาด ปล่อยให้พื้นผิวแบ่งด้วยพื้นที่ว่าง (Spacing) จะดีกว่า"
+    ]
+  }
+}

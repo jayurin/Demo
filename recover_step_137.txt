@@ -1,0 +1,38 @@
+Created At: 2026-06-12T06:39:52Z
+Completed At: 2026-06-12T06:39:54Z
+The following changes were made by the multi_replace_file_content tool to: c:\Users\sitha\HosxpProject\src\components\Dashboard.tsx. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -38,6 +38,17 @@
+   orgLongitude?: number;
+ }
+ 
++const formatThaiDate = (dateString?: string) => {
++  if (!dateString) return '-';
++  const parts = dateString.split('-');
++  if (parts.length === 3) {
++    const [year, month, day] = parts;
++    const thaiYear = parseInt(year, 10) + 543;
++    return `${day}-${month}-${thaiYear}`;
++  }
++  return dateString;
++};
++
+ export default function Dashboard({ 
+   stats, 
+   transactions, 
+@@ -735,9 +735,9 @@
+                   {dueTransactions.map(t => (
+                     <tr key={t.id} className="hover:bg-slate-50/50">
+                       <td className="p-3 font-mono font-bold text-sky-700">{t.id}</td>
+-                      <td className="p-3 font-mono text-rose-600 font-extrabold">{t.dueDate}</td>
+-                      <td className="p-3">
+-                        <strong>{t.borrowerName}</strong>
++                      <td className="p-3 font-mono text-rose-600 font-extrabold">{formatThaiDate(t.dueDate)}</td>
++                      <td className="p-3">
++                        <strong>{(t as any).borrowerTitle || ''}{t.borrowerName}</strong>
+                         <span className="text-[10px] text-slate-400 font-normal block">{t.borrowerPhone}</span>
+                       </td>
+                       <td className="p-3">
+[diff_block_end]
+
+Please note that the above snippet only shows the MODIFIED lines from the last change. It shows up to 3 lines of unchanged lines before and after the modified lines. The actual file contents may have many more lines not shown.

@@ -1,0 +1,131 @@
+/* ConditionCards.css */
+@keyframes float-c {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes pulse-c {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@keyframes pulse-c-warn {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+@keyframes pulse-c-danger {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+@keyframes spin-slow-c {
+  100% { transform: rotate(360deg); }
+}
+
+/* Base button container */
+.cond-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
+}
+
+.cond-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+}
+
+.cond-icon-wrapper {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+/* Good Condition - Green Check */
+.geom-cond-good {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #D1FAE5;
+  border: 2px solid #10B981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float-c 3s infinite ease-in-out, pulse-c 2s infinite;
+}
+
+.geom-cond-good::after {
+  content: "";
+  width: 12px;
+  height: 24px;
+  border-bottom: 3px solid #059669;
+  border-right: 3px solid #059669;
+  transform: rotate(45deg);
+  margin-bottom: 6px;
+}
+
+/* Minor Damage - Orange Triangle */
+.geom-cond-minor {
+  width: 0;
+  height: 0;
+  border-left: 25px solid transparent;
+  border-right: 25px solid transparent;
+  border-bottom: 45px solid #FEF3C7;
+  position: relative;
+  animation: float-c 3.5s infinite ease-in-out;
+  filter: drop-shadow(0 0 2px #F59E0B) drop-shadow(0 4px 6px rgba(245, 158, 11, 0.3));
+}
+.cond-card:hover .geom-cond-minor {
+  animation: float-c 3.5s infinite ease-in-out, pulse-c-warn 2s infinite;
+}
+
+.geom-cond-minor::after {
+  content: "!";
+  position: absolute;
+  top: 15px;
+  left: -4px;
+  color: #D97706;
+  font-weight: 900;
+  font-size: 20px;
+}
+
+/* Major Damage - Red Circle */
+.geom-cond-major {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #FEE2E2;
+  border: 2px solid #EF4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float-c 4s infinite ease-in-out, pulse-c-danger 2.5s infinite;
+}
+
+.geom-cond-major::before {
+  content: "!";
+  color: #DC2626;
+  font-weight: 900;
+  font-size: 24px;
+}
+
+/* Inactive state for unselected cards */
+.cond-inactive {
+  filter: grayscale(1) opacity(0.4);
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: none !important;
+}
+
+.cond-inactive .geom-cond-good,
+.cond-inactive .geom-cond-minor,
+.cond-inactive .geom-cond-major,
+.cond-inactive:hover .geom-cond-minor {
+  animation: none !important;
+}

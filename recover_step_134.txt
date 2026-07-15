@@ -1,0 +1,54 @@
+Created At: 2026-06-12T06:39:43Z
+Completed At: 2026-06-12T06:39:43Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 1306
+Total Bytes: 75901
+Showing lines 30 to 75
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+30:   transactions: BorrowTransaction[];
+31:   equipment: Equipment[];
+32:   onNavigateToTab: (tab: string) => void;
+33:   onSelectTx: (tx: BorrowTransaction, docType: 'borrow_agreement' | 'return_receipt' | 'deposit_receipt') => void;
+34:   onPayDeposit: (tx: BorrowTransaction) => void;
+35:   currentUser: User;
+36:   onScheduleReturn: (txId: string, date: string, notes: string) => Promise<void>;
+37:   orgLatitude?: number;
+38:   orgLongitude?: number;
+39: }
+40: 
+41: export default function Dashboard({ 
+42:   stats, 
+43:   transactions, 
+44:   equipment,
+45:   onNavigateToTab,
+46:   onSelectTx,
+47:   onPayDeposit,
+48:   currentUser,
+49:   onScheduleReturn,
+50:   orgLatitude,
+51:   orgLongitude
+52: }: DashboardProps) {
+53: 
+54:   // Return Scheduling states for Patient (Borrower)
+55:   const [schedulingTxId, setSchedulingTxId] = React.useState<string | null>(null);
+56:   const [apptDate, setApptDate] = React.useState('');
+57:   const [apptNotes, setApptNotes] = React.useState('');
+58:   const [prEquipmentPage, setPrEquipmentPage] = React.useState(1);
+59: 
+60:   // Borrower search filter state for PR and staff
+61:   const [borrowerSearchQuery, setBorrowerSearchQuery] = React.useState('');
+62: 
+63:   const [showStepsModal, setShowStepsModal] = React.useState(false);
+64: 
+65:   const [mapLoaded, setMapLoaded] = React.useState(false);
+66:   const mapContainerRef = React.useRef<HTMLDivElement>(null);
+67:   const mapInstanceRef = React.useRef<any>(null);
+68: 
+69:   // Extract borrowed locations for map
+70:   const mappedPins = React.useMemo(() => {
+71:     return transactions
+72:       .filter(tx => tx.status === 'borrowed')
+73:       .map(tx => {
+74:         let lat = parseFloat(tx.patientLatitude || '');
+75:         let lng = parseFloat(tx.patientLongitude || '');
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.

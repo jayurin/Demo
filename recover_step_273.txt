@@ -1,0 +1,36 @@
+The USER performed the following action:
+Show the contents of file c:\Users\sitha\HosxpProject\src\components\Dashboard.tsx from lines 26 to 53
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 1317
+Total Bytes: 76284
+Showing lines 26 to 53
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+26: import { User } from '../types';
+27: 
+28: interface DashboardProps {
+29:   stats: SystemStats;
+30:   transactions: BorrowTransaction[];
+31:   equipment: Equipment[];
+32:   onNavigateToTab: (tab: string) => void;
+33:   onSelectTx: (tx: BorrowTransaction, docType: 'borrow_agreement' | 'return_receipt' | 'deposit_receipt') => void;
+34:   onPayDeposit: (tx: BorrowTransaction) => void;
+35:   currentUser: User;
+36:   onScheduleReturn: (txId: string, date: string, notes: string) => Promise<void>;
+37:   orgLatitude?: number;
+38:   orgLongitude?: number;
+39: }
+40: 
+41: const formatThaiDate = (dateString?: string) => {
+42:   if (!dateString) return '-';
+43:   const parts = dateString.split('-');
+44:   if (parts.length === 3) {
+45:     const [year, month, day] = parts;
+46:     const thaiYear = parseInt(year, 10) + 543;
+47:     return `${day}-${month}-${thaiYear}`;
+48:   }
+49:   return dateString;
+50: };
+51: 
+52: export default function Dashboard({ 
+53:   stats, 
+

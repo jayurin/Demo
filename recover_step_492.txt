@@ -1,0 +1,99 @@
+Created At: 2026-06-12T08:33:15Z
+Completed At: 2026-06-12T08:33:15Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 1414
+Total Bytes: 82814
+Showing lines 50 to 140
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+50: };
+51: 
+52: export default function Dashboard({ 
+53:   stats, 
+54:   transactions, 
+55:   equipment,
+56:   onNavigateToTab,
+57:   onSelectTx,
+58:   onPayDeposit,
+59:   currentUser,
+60:   onScheduleReturn,
+61:   orgLatitude,
+62:   orgLongitude
+63: }: DashboardProps) {
+64: 
+65:   // Return Scheduling states for Patient (Borrower)
+66:   const [schedulingTxId, setSchedulingTxId] = React.useState<string | null>(null);
+67:   const [apptDate, setApptDate] = React.useState('');
+68:   const [apptNotes, setApptNotes] = React.useState('');
+69:   const [prEquipmentPage, setPrEquipmentPage] = React.useState(1);
+70: 
+71:   // Borrower search filter state for PR and staff
+72:   const [borrowerSearchQuery, setBorrowerSearchQuery] = React.useState('');
+73: 
+74:   const [showStepsModal, setShowStepsModal] = React.useState(false);
+75: 
+76:   const [mapLoaded, setMapLoaded] = React.useState(false);
+77:   const mapContainerRef = React.useRef<HTMLDivElement>(null);
+78:   const mapInstanceRef = React.useRef<any>(null);
+79: 
+80:   // Extract borrowed locations for map
+81:   const mappedPins = React.useMemo(() => {
+82:     return transactions
+83:       .filter(tx => tx.status === 'borrowed')
+84:       .map(tx => {
+85:         let lat = parseFloat(tx.patientLatitude || '');
+86:         let lng = parseFloat(tx.patientLongitude || '');
+87:         
+88:         if (isNaN(lat) || isNaN(lng)) {
+89:           const hash = tx.id.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+90:           const latOffset = ((hash % 100) / 10000) - 0.005;
+91:           const lngOffset = (((hash * 17) % 1
+<truncated 148 bytes>
+de !== undefined ? Number(orgLongitude) : 101.127814) + lngOffset;
+94:         }
+95: 
+96:         return {
+97:           id: tx.id,
+98:           patientName: tx.patientName,
+99:           borrowerName: tx.borrowerName,
+100:           borrowerPhone: tx.borrowerPhone,
+101:           equipmentDetails: tx.items.map(it => `${it.name} (${it.serialNumber})`).join(', '),
+102:           borrowDate: tx.borrowDate,
+103:           dueDate: tx.dueDate,
+104:           lat,
+105:           lng
+106:         };
+107:       });
+108:   }, [transactions, orgLatitude, orgLongitude]);
+109: 
+110:   // Leaflet map initialization for Admin and Staff
+111:   React.useEffect(() => {
+112:     if (!['admin', 'staff'].includes(currentUser.role) || !mapContainerRef.current) return;
+113: 
+114:     let mapInstance: any = null;
+115: 
+116:     const initMap = async () => {
+117:       if (!(window as any).L) {
+118:         const cssId = 'leaflet-css';
+119:         if (!document.getElementById(cssId)) {
+120:           const link = document.createElement('link');
+121:           link.id = cssId;
+122:           link.rel = 'stylesheet';
+123:           link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+124:           document.head.appendChild(link);
+125:         }
+126: 
+127:         await new Promise<void>((resolve) => {
+128:           const script = document.createElement('script');
+129:           script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+130:           script.onload = () => resolve();
+131:           document.body.appendChild(script);
+132:         });
+133:       }
+134: 
+135:       const L = (window as any).L;
+136:       if (!L || !mapContainerRef.current) return;
+137: 
+138:       if (mapContainerRef.current && (mapContainerRef.current as any)._leaflet_id) {
+139:         (mapContainerRef.current as any)._leaflet_id = null;
+140:       }
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.

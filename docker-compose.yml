@@ -1,0 +1,25 @@
+version: '3.3'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=mysql://root:1234@db:3306/medlend_v1
+      - NODE_ENV=production
+    restart: always
+    volumes:
+      - ./data:/app/data
+
+  db:
+    image: mysql:5.7
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234
+      MYSQL_DATABASE: medlend_v1
+    volumes:
+      - db_data4:/var/lib/mysql
+
+volumes:
+  db_data4:

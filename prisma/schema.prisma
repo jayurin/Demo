@@ -1,0 +1,190 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id
+  username  String   @unique
+  name      String
+  role      String   // admin, pr, staff, finance, borrower
+  phone     String
+  citizenId String?
+  address   String?  @db.Text
+  disabled  Boolean  @default(false)
+  password  String?
+  
+  @@map("users")
+}
+
+model Equipment {
+  id            String   @id
+  name          String
+  type          String
+  description   String   @db.Text
+  depositAmount Decimal  @db.Decimal(10,2)
+  totalQty      Int
+  availableQty  Int
+  status        String   // active, maintenance
+  imageUrl      String?  @db.LongText
+  deletedAt     DateTime?
+  
+  items         EquipmentItem[]
+  
+  @@map("equipments")
+}
+
+model EquipmentItem {
+  itemId       String   @id
+  serialNumber String
+  itemStatus   String   // available, borrowed, repair, damaged
+  brand        String?
+  model        String?
+  price        Decimal? @db.Decimal(10,2)
+  notes        String?  @db.Text
+  
+  equipmentId  String
+  equipment    Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+  
+  @@map("equipment_items")
+}
+
+model BorrowTransaction {
+  id                   String   @id
+  borrowerId           String
+  borrowerTitle        String?
+  borrowerName         String
+  borrowerLastName     String?
+  borrowerPhone        String
+  borrowerCitizenId    String
+  borrowerAddress      String?  @db.Text
+
+  patientTitle         String?
+  patientName          String
+  patientLastName      String?
+  patientAge           String?
+  patientCitizenId     String?
+  patientPhone         String?
+  patientAddress       String?  @db.Text
+  patientHealthScheme  String?
+  patientProblemStance String?  @db.Text
+  patientRequesterType String?
+  patientLatitude      String?
+  patientLongitude     String?
+  patientRelation      String
+
+  receiverName         String?
+  receiverPhone        String?
+  receiverDate         String?
+
+  lendingStaffName     String?
+
+  adviceEquipStatus    Boolean  @default(false)
+  adviceUsage          Boolean  @default(false)
+  adviceTroubleshoot   Boolean  @default(false)
+  adviceReturn         Boolean  @default(false)
+
+  staffId              String
+  staffName            String
+  
+  borrowDate           String
+  dueDate              String
+  returnDate           String?
+  returnStaffId        String?
+  returnStaffName      String?
+  
+  status               String
+  depositPaid          Decimal  @db.Decimal(10,2)
+  depositStatus        String
+  
+  financeReceiptNo     String?
+  financeStaffId       String?
+  financeStaffName     String?
+  refundReceiptNo      String?
+  
+  conditionAtReturn    String?
+  fineAmount           Decimal? @db.Decimal(10,2)
+  fineDetails          String?  @db.Text
+  refundAmount         Decimal? @db.Decimal(10,2)
+  
+  returnAppointmentDate  String?
+  returnAppointmentNotes String? @db.Text
+  notes                  String? @db.Text
+
+  items                BorrowedItem[]
+  payments             PaymentTransaction[]
+
+  @@map("borrow_transactions")
+}
+
+model BorrowedItem {
+  id            Int      @id @default(autoincrement())
+  equipmentId   String
+  itemId        String
+  name          String
+  serialNumber  String
+  deposit       Decimal  @db.Decimal(10,2)
+
+  transactionId String
+  transaction   BorrowTransaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+
+  @@map("borrowed_items")
+}
+
+model PaymentTransaction {
+  id            String   @id
+  borrowId      String
+  borrowerName  String
+  type          String
+  amount        Decimal  @db.Decimal(10,2)
+  date          String
+  staffId       String
+  staffName     String
+  receiptNo     String
+  paymentMethod String
+  notes         String?  @db.Text
+
+  transaction   BorrowTransaction @relation(fields: [borrowId], references: [id], onDelete: Cascade)
+
+  @@map("payment_transactions")
+}
+
+model SystemSettings {
+  id                Int     @id @default(1)
+  systemName        String
+  systemSubName     String?
+  systemLogo        String  @db.LongText
+  contractTerms     String  @db.Text
+  paperSize         String
+  orgLatitude       Decimal @db.Decimal(10,6)
+  orgLongitude      Decimal @db.Decimal(10,6)
+  orgAddress        String? @db.Text
+  loginFeatureImage String? @db.LongText
+  loginFeatureText  String? @db.Text
+  printTemplateConfig String? @db.Text
+  dashboardAnnouncements String? @db.LongText
+  roleMenuPermissions String? @db.LongText
+  telegramLink      String? @db.Text
+  telegramToken     String? @db.Text
+  telegramChatId    String? @db.Text
+
+  @@map("system_settings")
+}
+
+model AuditLog {
+  id          Int      @id @default(autoincrement())
+  action      String   // CREATE, UPDATE, DELETE, RESTORE, BACKUP
+  entityType  String   // equipment, transaction, user, settings
+  entityId    String
+  entityName  String?
+  staffId     String?
+  staffName   String?
+  detail      String?  @db.Text
+  createdAt   DateTime @default(now())
+
+  @@map("audit_logs")
+}

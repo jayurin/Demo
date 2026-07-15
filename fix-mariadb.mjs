@@ -1,0 +1,26 @@
+import { NodeSSH } from 'node-ssh';
+const ssh = new NodeSSH();
+ssh.connect({ host: '43.229.149.145', username: 'root', password: 'lEHQ^no8:-:I' }).then(async () => {
+    console.log('Uploading updated docker-compose.yml...');
+    await ssh.putFile('c:\\Users\\sitha\\HosxpProject\\docker-compose.yml', '/root/HosxpProject/docker-compose.yml');
+
+    console.log('Recreating stack with MariaDB...');
+    const down = await ssh.execCommand('docker-compose down -v', { cwd: '/root/HosxpProject' });
+    console.log('Down:', down.stdout, down.stderr);
+    
+    const up = await ssh.execCommand('docker-compose up -d', { cwd: '/root/HosxpProject' });
+    console.log('Started new stack:', up.stdout, up.stderr);
+    
+    console.log('Waiting 20 seconds for MariaDB to be healthy...');
+    await new Promise(r => setTimeout(r, 20000));
+    
+    console.log('Pushing schema...');
+    const push = await ssh.execCommand('docker-compose exec -T app npx prisma db push --accept-data-loss', { cwd: '/root/HosxpProject' });
+    console.log(push.stdout, push.stderr);
+    
+    console.log('Seeding DB...');
+    const seed = await ssh.execCommand('docker-compose exec -T app npx prisma db seed', { cwd: '/root/HosxpProject' });
+    console.log(seed.stdout, seed.stderr);
+    
+    ssh.dispose();
+});

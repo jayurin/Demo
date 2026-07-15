@@ -1,0 +1,333 @@
+.anim-btn-container {
+  --transition: 350ms;
+  --icon-W: 60px;
+  --icon-H: 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 8px;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  height: calc(var(--icon-H) * 1.8);
+  position: relative;
+  width: 140px;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+
+.anim-btn-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+}
+
+.anim-icon-wrapper {
+  position: absolute;
+  top: -15px;
+  left: calc(50% - 30px);
+  animation: float-icon 2.5s infinite ease-in-out;
+  transition: transform var(--transition) ease;
+  width: var(--icon-W);
+  height: var(--icon-H);
+  pointer-events: none;
+}
+
+@keyframes float-icon {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.anim-btn-label {
+  font-size: 0.85em;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+  transition: background var(--transition) ease;
+  width: 100%;
+  padding: 6px 0;
+  pointer-events: none;
+}
+
+.anim-btn-container:hover .anim-btn-label {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* =========================================
+   1. UPLOAD IMAGE (FOLDER)
+   ========================================= */
+.theme-upload {
+  background: linear-gradient(135deg, #0059BB, #00A3FF);
+}
+
+.folder-front,
+.folder-back {
+  position: absolute;
+  transition: transform var(--transition);
+  transform-origin: bottom center;
+}
+
+.folder-back::before,
+.folder-back::after {
+  content: "";
+  display: block;
+  background-color: white;
+  opacity: 0.5;
+  width: var(--icon-W);
+  height: var(--icon-H);
+  position: absolute;
+  transform-origin: bottom center;
+  border-radius: 8px;
+  transition: transform 350ms;
+}
+
+.theme-upload:hover .folder-back::before { transform: rotateX(-5deg) skewX(5deg); }
+.theme-upload:hover .folder-back::after { transform: rotateX(-15deg) skewX(12deg); }
+
+.folder-front { z-index: 1; }
+.theme-upload:hover .folder-front { transform: rotateX(-40deg) skewX(15deg); }
+
+.folder-tip {
+  background: linear-gradient(135deg, #FFC663, #FF9A56);
+  width: 30px;
+  height: 8px;
+  border-radius: 4px 4px 0 0;
+  position: absolute;
+  top: -8px;
+  left: 0;
+  z-index: 2;
+}
+
+.folder-cover {
+  background: linear-gradient(135deg, #FFE563, #FFC663);
+  width: var(--icon-W);
+  height: var(--icon-H);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+}
+
+/* =========================================
+   2. ADD ANNOUNCEMENT (PLUS DOC)
+   ========================================= */
+.theme-add {
+  background: linear-gradient(135deg, #22C55E, #10B981);
+}
+
+.doc-paper {
+  background: white;
+  width: 45px;
+  height: 60px;
+  border-radius: 5px;
+  position: absolute;
+  left: calc(50% - 22.5px);
+  top: -10px;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition);
+}
+
+.doc-plus {
+  color: #22C55E;
+  font-size: 28px;
+  font-weight: bold;
+  line-height: 1;
+  transition: transform var(--transition), text-shadow var(--transition);
+}
+
+.theme-add:hover .doc-paper {
+  transform: rotate(5deg) scale(1.1);
+}
+
+.theme-add:hover .doc-plus {
+  transform: rotate(90deg) scale(1.2);
+  text-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+}
+
+/* =========================================
+   3. DELETE ANNOUNCEMENT (TRASH)
+   ========================================= */
+.theme-delete {
+  background: linear-gradient(135deg, #EF4444, #F43F5E);
+}
+
+.trash-bin {
+  width: 36px;
+  height: 44px;
+  background: white;
+  border-radius: 0 0 5px 5px;
+  position: absolute;
+  left: calc(50% - 18px);
+  bottom: 0;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.1), 0 5px 10px rgba(0,0,0,0.2);
+  display: flex;
+  justify-content: space-evenly;
+  padding: 5px 0;
+}
+
+.trash-line {
+  width: 3px;
+  height: 30px;
+  background: #E2E8F0;
+  border-radius: 2px;
+}
+
+.trash-lid {
+  width: 42px;
+  height: 5px;
+  background: white;
+  border-radius: 3px;
+  position: absolute;
+  left: calc(50% - 21px);
+  top: -5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform var(--transition), top var(--transition);
+  transform-origin: left bottom;
+}
+
+.trash-handle {
+  width: 12px;
+  height: 4px;
+  background: white;
+  border-radius: 2px 2px 0 0;
+  position: absolute;
+  left: calc(50% - 6px);
+  top: -9px;
+  transition: transform var(--transition), top var(--transition);
+  transform-origin: left bottom;
+}
+
+.theme-delete:hover .trash-lid,
+.theme-delete:hover .trash-handle {
+  transform: rotate(-25deg) translateY(-8px) translateX(-2px);
+}
+
+/* =========================================
+   4. DELETE IMAGE (PHOTO X)
+   ========================================= */
+.theme-del-img {
+  background: linear-gradient(135deg, #F59E0B, #EA580C);
+}
+
+.photo-frame {
+  width: 50px;
+  height: 45px;
+  background: white;
+  border-radius: 4px;
+  position: absolute;
+  left: calc(50% - 25px);
+  top: 0;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: transform var(--transition);
+  overflow: hidden;
+}
+
+.photo-inner {
+  width: 100%;
+  height: 100%;
+  background: #E2E8F0;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-inner::before {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: -5px;
+  width: 25px;
+  height: 25px;
+  background: #94A3B8;
+  border-radius: 50%;
+}
+.photo-inner::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  right: -5px;
+  width: 35px;
+  height: 35px;
+  background: #CBD5E1;
+  border-radius: 50%;
+}
+
+.photo-cross {
+  position: absolute;
+  color: #EF4444;
+  font-size: 32px;
+  font-weight: bold;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all var(--transition) cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 10;
+  line-height: 1;
+}
+
+.theme-del-img:hover .photo-frame {
+  transform: rotate(10deg) scale(1.05);
+}
+
+.theme-del-img:hover .photo-cross {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* =========================================
+   5. SAVE ALL (FLOPPY DISK)
+   ========================================= */
+.theme-save {
+  background: linear-gradient(135deg, #6366F1, #4F46E5);
+}
+
+.save-disk {
+  width: 44px;
+  height: 44px;
+  background: white;
+  border-radius: 4px;
+  position: absolute;
+  left: calc(50% - 22px);
+  top: -2px;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  transition: transform var(--transition);
+  display: flex;
+  justify-content: center;
+}
+
+/* Flap at top */
+.save-disk::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 24px;
+  height: 14px;
+  background: #E2E8F0;
+  border-radius: 0 0 2px 2px;
+}
+
+/* Label at bottom */
+.save-disk::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  width: 32px;
+  height: 18px;
+  background: #CBD5E1;
+  border-radius: 2px;
+}
+
+.theme-save:hover .save-disk {
+  transform: translateY(-5px) scale(1.08);
+}

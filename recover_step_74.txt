@@ -1,0 +1,108 @@
+Created At: 2026-06-12T06:31:31Z
+Completed At: 2026-06-12T06:31:31Z
+File Path: `file:///c:/Users/sitha/HosxpProject/src/components/Dashboard.tsx`
+Total Lines: 1193
+Total Bytes: 69080
+Showing lines 1 to 100
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: /**
+2:  * @license
+3:  * SPDX-License-Identifier: Apache-2.0
+4:  */
+5: 
+6: import React from 'react';
+7: import { 
+8:   HeartPulse, 
+9:   Activity, 
+10:   RefreshCw, 
+11:   Ban, 
+12:   Clock, 
+13:   Coins, 
+14:   AlertTriangle, 
+15:   Smartphone,
+16:   CheckCircle,
+17:   FileText,
+18:   PlusCircle,
+19:   User as UserIcon,
+20:   MoreHorizontal,
+21:   History,
+22:   Printer
+23: } from 'lucide-react';
+24: import { SystemStats, BorrowTransaction, Equipment } from '../types';
+25: 
+26: import { User } from '../types';
+27: 
+28: interface DashboardProps {
+29:   stats: SystemStats;
+30:   transactions: BorrowTransaction[];
+31:   equipment: Equipment[];
+32:   onNavigateToTab: (tab: string) => void;
+33:   onSelectTx: (tx: BorrowTransaction, docType: 'borrow_agreement' | 'return_receipt' | 'deposit_receipt') => void;
+34:   onPayDeposit: (tx: BorrowTransaction) => void;
+35:   currentUser: User;
+36:   onScheduleReturn: (txId: string, date: string, notes: string) => Promise<void>;
+37:   orgLatitude?: number;
+38:   orgLongitude?: number;
+39: }
+40: 
+41: export default function Dashboard({ 
+42:   stats, 
+43:   transactions, 
+44:   equipment,
+45:   onNavigateToTab,
+46:   onSelectTx,
+47:   onPayDeposit,
+48:   currentUser,
+49:   onScheduleReturn,
+50:   orgLatitude,
+51:   orgLongitude
+52: }: DashboardProps) {
+53: 
+54:   // Return Scheduling states for Patient (Borrower)
+55:   const [schedulingTxId, setSchedulingTxId] = React.useState<string | null>(null);
+56:   const [apptDate, setApptDate] = React.useState('');
+57:   const [apptNotes, setApptNotes] = React.useState('');
+58:   const [prEquipmentPage, setPrEquipmentPage] = React.useState(1);
+59: 
+60:   // Borrower search filter state for PR and staff
+61:   const [borrowerSearchQuery, setBorrowerSearchQuery] = React.useState('');
+62: 
+63:   const [showStepsModal, setShowStepsModal] = React.useState(false);
+64: 
+65:   const [mapLoaded, setMapLoaded] = React.useState(false);
+66:   const mapContainerRef = React.useRef<HTMLDivElement>(null);
+67:   const mapInstanceRef = React.useRef<any>(null);
+68: 
+69:   // Extract borrowed locations for map
+70:   const mappedPins = React.useMemo(() => {
+71:     return transactions
+72:       .filter(tx => tx.status === 'borrowed')
+73:       .map(tx => {
+74:         let lat = parseFloat(tx.patientLatitude || '');
+75:         let lng = parseFloat(tx.patientLongitude || '');
+76:         
+77:         if (isNaN(lat) || isNaN(lng)) {
+78:           const hash = tx.id.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+79:           const latOffset = ((hash % 100) / 10000) - 0.005;
+80:           const lngOffset = (((hash * 17) % 100) / 10000) - 0.005;
+81:           lat = (orgLatitude !== undefined ? Number(orgLatitude) : 17.272183) + latOffset;
+82:           lng = (orgLongitude !== undefined ? Number(orgLongitude) : 101.127814) + lngOffset;
+83:         }
+84: 
+85:         return {
+86:           id: tx.id,
+87:           patientName: tx.patientName,
+88:           borrowerName: tx.borrowerName,
+89:           borrowerPhone: tx.borrowerPhone,
+90:           equipmentDetails: tx.items.map(it => `${it.name} (${it.serialNumber})`).join(', '),
+91:           borrowDate: tx.borrowDate,
+92:           dueDate: tx.dueDate,
+93:           lat,
+94:           lng
+95:         };
+96:       });
+97:   }, [transactions, orgLatitude, orgLongitude]);
+98: 
+99:   // Leaflet map initialization for Admin and Staff
+100:   React.useEffect(() => {
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
