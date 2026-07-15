@@ -83,6 +83,22 @@ export default function LoginView({
             <p className="text-base font-bold text-[#4C4C50]">กรุณากรอกข้อมูลเพื่อเข้าสู่ระบบ</p>
           </div>
 
+          {import.meta.env.VITE_APP_ENV === 'demo' && (
+            <div className="mb-6 p-4 bg-[#F0F9FF] border border-[#BAE6FD] rounded-xl text-center">
+              <p className="text-sm font-bold text-[#0369A1] mb-2">🔥 โหมดจำลองสำหรับทดลองเล่น</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setUsername('admin');
+                  setPassword('admin123'); // คุณสามารถเปลี่ยนรหัสตรงนี้ให้ตรงกับ db ได้
+                }}
+                className="w-full py-2.5 bg-[#0284C7] text-white font-bold rounded-lg hover:bg-[#0369A1] transition-colors shadow-sm"
+              >
+                กรอกรหัสผ่านผู้ดูแลระบบอัตโนมัติ
+              </button>
+            </div>
+          )}
+
           <form onSubmit={handleLogin} className="space-y-5">
             <div>
               <label className="block text-sm font-extrabold text-[#4C4C50] mb-2 tracking-wide">อีเมล หรือ ชื่อผู้ใช้งาน</label>
