@@ -15,6 +15,18 @@ export interface User {
   profilePicture?: string;
 }
 
+export type EquipmentItemStatus = 'available' | 'borrowed' | 'repair' | 'damaged' | string;
+
+export interface EquipmentItem {
+  itemId: string;
+  serialNumber: string;
+  itemStatus: EquipmentItemStatus;
+  brand?: string;
+  model?: string;
+  price?: number;
+  notes?: string;
+}
+
 export interface Equipment {
   id: string;
   name: string;
@@ -24,7 +36,7 @@ export interface Equipment {
   availableQty: number;
   totalQty: number;
   depositAmount: number;
-  items?: any[];
+  items: EquipmentItem[];
   status?: string;
 }
 
@@ -82,9 +94,13 @@ export interface BorrowTransaction {
   conditionAtReturn?: string;
   staffId?: string;
   staffName?: string;
+  lendingStaffName?: string;
   returnStaffId?: string;
+  returnStaffName?: string;
   financeStaffId?: string;
+  financeStaffName?: string;
   depositStatus?: string;
+  notes?: string;
 }
 
 export interface PaymentTransaction {

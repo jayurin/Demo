@@ -71,7 +71,7 @@ export default function App() {
   const [currentUser, setCurrentUser] = useState<User>(() => {
     const saved = localStorage.getItem('currentUser');
     if (saved) {
-      try { return JSON.parse(saved); } catch (e) {}
+      try { return JSON.parse(saved); } catch (e) { }
     }
     return {
       id: '',
@@ -85,7 +85,7 @@ export default function App() {
     try {
       const saved = localStorage.getItem('currentUser');
       return saved ? JSON.parse(saved).role : 'user';
-    } catch(e) { return 'user'; }
+    } catch (e) { return 'user'; }
   })();
 
   // Global Lists States
@@ -145,7 +145,7 @@ export default function App() {
     return (localStorage.getItem('theme') as 'light' | 'dark') || 'light';
   });
   const [colorTone, setColorTone] = useState<string>(() => {
-    return localStorage.getItem('colorTone') || 'default';
+    return localStorage.getItem('colorTone') || 'soft-blue';
   });
   const [textSize, setTextSize] = useState<string>(() => {
     return localStorage.getItem('textSize') || 'normal';
@@ -231,17 +231,17 @@ export default function App() {
   // Real-time online status heartbeat polling
   useEffect(() => {
     if (!currentUser?.id) return;
-    
+
     const ping = () => fetch('/api/users/ping', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ userId: currentUser.id })
-    }).catch(() => {});
-    
+    }).catch(() => { });
+
     const getOnline = () => fetch('/api/users/online')
       .then(r => r.json())
       .then(data => setOnlineUserIds(data))
-      .catch(() => {});
+      .catch(() => { });
 
     ping();
     getOnline();
@@ -320,14 +320,14 @@ export default function App() {
         if (dataSettings.printTemplateConfig) {
           try {
             setPrintTemplateConfig(JSON.parse(dataSettings.printTemplateConfig));
-          } catch(e) {
+          } catch (e) {
             console.error("Failed to parse print template config", e);
           }
         }
         if (dataSettings.dashboardAnnouncements) {
           try {
             setDashboardAnnouncements(JSON.parse(dataSettings.dashboardAnnouncements));
-          } catch(e) {
+          } catch (e) {
             console.error("Failed to parse dashboard announcements", e);
           }
         }
@@ -336,7 +336,7 @@ export default function App() {
             const loaded: RoleMenuPermissions = JSON.parse(dataSettings.roleMenuPermissions);
             setRolePermissions({ ...DEFAULT_ROLE_PERMISSIONS, ...loaded });
             localStorage.setItem('roleMenuPermissions', dataSettings.roleMenuPermissions);
-          } catch(e) {
+          } catch (e) {
             console.error("Failed to parse role menu permissions", e);
           }
         }
@@ -542,7 +542,7 @@ export default function App() {
   const handleUpdateProfile = (updatedUser: User) => {
     setCurrentUser(updatedUser);
     localStorage.setItem('currentUser', JSON.stringify(updatedUser));
-    
+
     // Also update in users list if it exists
     setUsers(prev => prev.map(u => u.id === updatedUser.id ? updatedUser : u));
     addToast('✅ บันทึกข้อมูลโปรไฟล์เรียบร้อยแล้ว', 'success');
@@ -572,16 +572,17 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ roleMenuPermissions: JSON.stringify(newPerms) })
       });
-    } catch(e) {
+    } catch (e) {
       console.error('Failed to persist role permissions to server', e);
     }
   };
 
   const isGeometric = colorTone === 'default';
+  const isPastelSky = colorTone === 'soft-blue';
   const isUnderwater = colorTone === 'glass';
   const isSakura = colorTone === 'sakura';
   const isForest = colorTone === 'soft-green';
-  const isGlass = isGeometric || isUnderwater || isSakura || isForest;
+  const isGlass = isGeometric || isPastelSky || isUnderwater || isSakura || isForest;
   const isDarkGlass = isGeometric || isUnderwater || isForest;
 
   const sidebarBg = isGlass ? 'transparent' : (theme === 'dark' ? '#111110' : '#4A5D73');
@@ -593,19 +594,20 @@ export default function App() {
   const hoverBg = isGlass ? (isDarkGlass ? 'rgba(255, 255, 255, 0.25)' : 'rgba(0, 0, 0, 0.05)') : (theme === 'dark' ? '#2C2C2E' : '#F0F9FF');
   const borderSecondary = isGlass ? (isDarkGlass ? 'rgba(0, 0, 0, 0.1)' : 'rgba(0, 0, 0, 0.05)') : (theme === 'dark' ? '#2C2C2E' : '#FFFFFF');
 
-  const sidebarText = isGlass ? (isDarkGlass ? '#FFFFFF' : '#334155') : (theme === 'dark' ? '#EBEBF0' : '#FFFFFF');
-  const sidebarTextSecondary = isGlass ? (isDarkGlass ? 'rgba(255,255,255,0.8)' : '#64748B') : (theme === 'dark' ? '#98989E' : '#CBD5E1');
-  const sidebarHoverBg = isGlass 
-    ? (isSakura ? 'rgba(244, 114, 182, 0.15)' : (isForest ? 'rgba(167, 243, 208, 0.15)' : 'rgba(255, 255, 255, 0.25)')) 
+  const sidebarText = isGlass ? (isDarkGlass ? '#FFFFFF' : '#0F172A') : (theme === 'dark' ? '#EBEBF0' : '#FFFFFF');
+  const sidebarTextSecondary = isGlass ? (isDarkGlass ? 'rgba(255,255,255,0.8)' : '#334155') : (theme === 'dark' ? '#98989E' : '#CBD5E1');
+  const sidebarHoverBg = isGlass
+    ? (isSakura ? 'rgba(244, 114, 182, 0.15)' : isPastelSky ? 'rgba(56, 189, 248, 0.15)' : (isForest ? 'rgba(167, 243, 208, 0.15)' : 'rgba(255, 255, 255, 0.25)'))
     : (theme === 'dark' ? '#2C2C2E' : 'rgba(255, 255, 255, 0.15)');
-  
-  const sidebarActiveBg = isGlass 
-    ? (isSakura ? 'linear-gradient(135deg, rgba(244,114,182,0.8), rgba(251,113,133,0.8))' 
+
+  const sidebarActiveBg = isGlass
+    ? (isSakura ? 'linear-gradient(135deg, rgba(244,114,182,0.8), rgba(251,113,133,0.8))'
+      : isPastelSky ? 'rgba(255, 255, 255, 0.95)'
       : isForest ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.7), rgba(5, 150, 105, 0.7))'
-      : 'rgba(255, 255, 255, 0.25)') 
+        : 'rgba(255, 255, 255, 0.25)')
     : 'rgba(255, 255, 255, 0.2)';
-  const sidebarActiveText = '#FFFFFF';
-  
+  const sidebarActiveText = isGlass && isPastelSky ? '#0284c7' : '#FFFFFF';
+
   const sidebarBorderColor = isGlass ? (isDarkGlass ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.1)') : (theme === 'dark' ? '#2C2C2E' : 'rgba(255, 255, 255, 0.1)');
 
   const navBtn = (tabId: string, label: string, icon: React.ReactNode) => {
@@ -616,9 +618,13 @@ export default function App() {
         key={tabId}
         onClick={() => { setActiveTab(tabId); setMobileMenuOpen(false); }}
         className={`flex items-center px-3 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${isSidebarCollapsed ? 'justify-center w-12 mx-auto' : 'gap-3 text-left w-full'}`}
-        style={active ? { background: sidebarActiveBg, color: sidebarActiveText } : { color: sidebarText }}
-        onMouseEnter={(e) => { if(!active) e.currentTarget.style.backgroundColor = sidebarHoverBg; }}
-        onMouseLeave={(e) => { if(!active) e.currentTarget.style.backgroundColor = 'transparent'; }}
+        style={active ? { 
+          background: sidebarActiveBg, 
+          color: sidebarActiveText,
+          boxShadow: active && isPastelSky ? '0 4px 15px rgba(2, 132, 199, 0.15)' : 'none'
+        } : { color: sidebarText }}
+        onMouseEnter={(e) => { if (!active) e.currentTarget.style.backgroundColor = sidebarHoverBg; }}
+        onMouseLeave={(e) => { if (!active) e.currentTarget.style.backgroundColor = 'transparent'; }}
         title={isSidebarCollapsed ? label : undefined}
       >
         {icon}
@@ -669,18 +675,18 @@ export default function App() {
           transactions={transactions}
           equipment={equipment}
           onNavigateToTab={setActiveTab}
-          onSelectTx={() => {}}
-          onPayDeposit={() => {}}
+          onSelectTx={() => { }}
+          onPayDeposit={() => { }}
           currentUser={currentUser}
-          onScheduleReturn={async () => {}}
+          onScheduleReturn={async () => { }}
           announcements={dashboardAnnouncements}
           onRestoreUser={() => {
             const saved = localStorage.getItem('currentUser');
             if (saved) {
-               setCurrentUser(JSON.parse(saved));
-               setActiveTab('dashboard');
+              setCurrentUser(JSON.parse(saved));
+              setActiveTab('dashboard');
             } else {
-               window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
+              window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
             }
           }}
           systemName={systemName}
@@ -696,35 +702,142 @@ export default function App() {
       className={`h-screen overflow-hidden ${theme === 'dark' ? 'dark' : ''} flex font-sans antialiased relative`}
       style={{ backgroundColor: isGlass ? '#000' : sidebarBg, color: textPrimary }}
     >
+      {isPastelSky && (
+        <>
+          <style>{`
+            @keyframes drift {
+              0% { transform: translateX(-15vw); opacity: 0; }
+              10% { opacity: 0.8; }
+              90% { opacity: 0.8; }
+              100% { transform: translateX(115vw); opacity: 0; }
+            }
+            .cloud-puff {
+              position: absolute;
+              background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.2) 40%, transparent 70%);
+              border-radius: 50%;
+              filter: blur(12px);
+              will-change: transform, opacity;
+              animation: drift linear infinite;
+              z-index: 0;
+            }
+          `}</style>
+          
+          {/* Soft Pastel Sky Background (Slightly deeper/cooler for comfort) */}
+          <div className="absolute inset-0 w-full h-full z-0 pointer-events-none" style={{
+             background: 'linear-gradient(135deg, #bae6fd 0%, #7dd3fc 45%, #e9d5ff 100%)'
+          }}>
+            {/* Soft Sun Glow */}
+            <div className="absolute top-[-20%] right-[-10%] w-[50vw] h-[50vw] bg-amber-100/40 rounded-full blur-3xl mix-blend-screen"></div>
+            
+            {/* Fluffy Clouds drifting */}
+            <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
+              <div className="cloud-puff" style={{ top: '5%', width: '40vw', height: '15vh', animationDuration: '60s', animationDelay: '0s' }} />
+              <div className="cloud-puff" style={{ top: '2%', width: '30vw', height: '10vh', animationDuration: '45s', animationDelay: '-15s' }} />
+              <div className="cloud-puff" style={{ top: '12%', width: '50vw', height: '20vh', animationDuration: '75s', animationDelay: '-30s' }} />
+              <div className="cloud-puff" style={{ top: '8%', width: '35vw', height: '12vh', animationDuration: '55s', animationDelay: '-45s' }} />
+              <div className="cloud-puff" style={{ top: '-2%', width: '45vw', height: '18vh', animationDuration: '80s', animationDelay: '-10s' }} />
+            </div>
+
+            {/* Faint Mountains & Trees Silhouette */}
+            <div className="absolute bottom-0 w-full h-[45vh] overflow-hidden pointer-events-none">
+               <svg className="absolute bottom-0 w-full h-full" viewBox="0 0 1200 400" preserveAspectRatio="none">
+                 {/* Back Mountain */}
+                 <path d="M0 400 L0 200 L250 100 L500 280 L750 80 L1050 250 L1200 150 L1200 400 Z" fill="rgba(168, 85, 247, 0.12)" />
+                 {/* Middle Mountain */}
+                 <path d="M0 400 L0 280 L320 150 L580 300 L880 120 L1180 320 L1200 290 L1200 400 Z" fill="rgba(147, 51, 234, 0.1)" />
+                 {/* Front Rolling Hills */}
+                 <path d="M0 400 L0 340 Q 200 300 400 350 T 800 330 T 1200 350 L1200 400 Z" fill="rgba(126, 34, 206, 0.08)" />
+                 
+                 {/* Pine Trees (Clustered on the hills) */}
+                 <g fill="rgba(126, 34, 206, 0.15)">
+                   <polygon points="120,310 116,350 124,350" />
+                   <polygon points="120,270 110,320 130,320" />
+                   <polygon points="145,325 142,355 148,355" />
+                   <polygon points="145,295 137,335 153,335" />
+                   
+                   <polygon points="480,310 475,360 485,360" />
+                   <polygon points="480,260 465,325 495,325" />
+                   <polygon points="510,330 507,365 513,365" />
+                   <polygon points="510,290 500,340 520,340" />
+
+                   <polygon points="850,305 845,345 855,345" />
+                   <polygon points="850,260 835,315 865,315" />
+                   <polygon points="880,320 877,350 883,350" />
+                   <polygon points="880,285 870,330 890,330" />
+                   <polygon points="815,330 812,355 818,355" />
+                   <polygon points="815,300 808,340 822,340" />
+
+                   <polygon points="1120,315 1115,360 1125,360" />
+                   <polygon points="1120,270 1105,325 1135,325" />
+                 </g>
+               </svg>
+            </div>
+            
+            {/* Subtle Overlay Pattern */}
+            <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{
+              mixBlendMode: 'overlay',
+              backgroundImage: 'linear-gradient(rgba(255, 255, 255, 1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 1) 1px, transparent 1px)',
+              backgroundSize: '40px 40px'
+            }} />
+          </div>
+        </>
+      )}
+
       {isGeometric && (
         <>
-          {/* Deep Sea Base */}
-          <div className="absolute inset-0 w-full h-full z-0 bg-slate-900 pointer-events-none" />
-          
-          {/* Glowing Orbs & Rays (Fast GPU - No DOM Blur) */}
+          {/* Deep Midnight Premium Base */}
+          <div className="absolute inset-0 w-full h-full z-0 bg-slate-950 pointer-events-none" />
+
+          {/* Premium Glowing Orbs */}
           <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none" style={{
             background: `
-              radial-gradient(800px circle at 15% 10%, rgba(34, 211, 238, 0.15), transparent 70%),
-              radial-gradient(1000px circle at 85% 90%, rgba(59, 130, 246, 0.15), transparent 70%),
-              radial-gradient(600px circle at 45% 40%, rgba(16, 185, 129, 0.08), transparent 70%),
-              linear-gradient(to bottom right, rgba(2, 132, 199, 0.9), rgba(3, 105, 161, 0.95), rgba(15, 23, 42, 0.98))
+              radial-gradient(1000px circle at 15% 10%, rgba(192, 38, 211, 0.12), transparent 70%),
+              radial-gradient(1200px circle at 85% 90%, rgba(56, 189, 248, 0.1), transparent 70%),
+              radial-gradient(800px circle at 50% 50%, rgba(139, 92, 246, 0.08), transparent 70%),
+              linear-gradient(to bottom right, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 1), rgba(9, 9, 11, 1))
             `
           }}>
-            {/* Rays using simple linear-gradients rotated, no blur */}
-            <div className="absolute top-[-20%] left-[20%] w-[30%] h-[150%] bg-gradient-to-b from-white/5 to-transparent transform rotate-[15deg]" />
-            <div className="absolute top-[-10%] left-[45%] w-[15%] h-[150%] bg-gradient-to-b from-cyan-200/5 to-transparent transform rotate-[15deg]" />
+            {/* Soft Ambient Light Rays */}
+            <div className="absolute top-[-20%] left-[10%] w-[40%] h-[150%] bg-gradient-to-b from-fuchsia-500/5 to-transparent transform rotate-[25deg]" style={{ mixBlendMode: 'screen' }} />
+            <div className="absolute top-[-10%] right-[20%] w-[25%] h-[150%] bg-gradient-to-b from-cyan-400/5 to-transparent transform rotate-[-15deg]" style={{ mixBlendMode: 'screen' }} />
           </div>
 
-          {/* Sharp Geometric Shapes */}
+          {/* Animated Premium Geometric Shapes */}
           <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
-            <div className="absolute top-[15%] left-[5%] w-32 h-32 border border-white/5 rounded-2xl transform rotate-45" />
-            <div className="absolute top-[18%] left-[7%] w-16 h-16 border border-cyan-400/10 rounded-xl transform rotate-45" />
-            <div className="absolute bottom-[20%] right-[5%] w-64 h-64 border border-blue-400/5 rounded-full" />
-            <div className="absolute bottom-[23%] right-[7%] w-48 h-48 border border-white/5 rounded-full" />
-            <div className="absolute top-[60%] left-[60%] w-24 h-24 border border-emerald-400/10 rounded-lg transform rotate-[30deg]" />
-            <div className="absolute inset-0" style={{ 
-              backgroundImage: 'linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px)',
-              backgroundSize: '40px 40px' 
+            <style>{`
+              @keyframes slow-spin { 100% { transform: rotate(360deg); } }
+              @keyframes float-pulse { 
+                0%, 100% { transform: translateY(0) scale(1); opacity: 0.8; } 
+                50% { transform: translateY(-20px) scale(1.05); opacity: 1; } 
+              }
+              .geo-shape {
+                position: absolute;
+                will-change: transform, opacity;
+                animation: float-pulse 10s ease-in-out infinite;
+              }
+              .geo-shape-inner {
+                width: 100%;
+                height: 100%;
+                will-change: transform;
+              }
+            `}</style>
+            
+            <div className="geo-shape top-[12%] left-[8%] w-40 h-40 border-[1.5px] border-fuchsia-500/30 rounded-3xl" style={{ animationDelay: '0s', boxShadow: '0 0 30px rgba(192,38,211,0.1), inset 0 0 20px rgba(192,38,211,0.05)', backgroundColor: 'rgba(192,38,211,0.02)' }}>
+              <div className="geo-shape-inner border-[1.5px] border-white/10 rounded-3xl" style={{ animation: 'slow-spin 40s linear infinite' }} />
+            </div>
+            
+            <div className="geo-shape top-[65%] left-[70%] w-56 h-56 border-[1.5px] border-cyan-500/30 rounded-full" style={{ animationDelay: '2s', boxShadow: '0 0 40px rgba(6,182,212,0.1), inset 0 0 20px rgba(6,182,212,0.05)', backgroundColor: 'rgba(6,182,212,0.02)' }}>
+              <div className="geo-shape-inner border-[1.5px] border-white/5 rounded-full" style={{ animation: 'slow-spin 50s linear infinite reverse' }} />
+            </div>
+            
+            <div className="geo-shape bottom-[15%] left-[20%] w-24 h-24 border-[1.5px] border-violet-500/30 rounded-xl" style={{ animationDelay: '4s', boxShadow: '0 0 20px rgba(139,92,246,0.1)', backgroundColor: 'rgba(139,92,246,0.02)' }}>
+              <div className="geo-shape-inner rounded-xl" style={{ animation: 'slow-spin 60s linear infinite' }} />
+            </div>
+
+            <div className="absolute inset-0 opacity-20 pointer-events-none" style={{
+              mixBlendMode: 'overlay',
+              backgroundImage: 'linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px)',
+              backgroundSize: '60px 60px'
             }} />
           </div>
         </>
@@ -734,88 +847,99 @@ export default function App() {
         <>
           <style>{`
             @keyframes floatUp {
-              0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
-              20% { opacity: 0.8; }
-              80% { opacity: 0.5; }
-              100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+              0% { transform: translateY(5vh) translateX(0) scale(0.5); opacity: 0; }
+              10% { opacity: 0.6; }
+              90% { opacity: 0.4; }
+              100% { transform: translateY(-115vh) translateX(30px) scale(1.2); opacity: 0; }
             }
-            @keyframes swimRight {
-              0% { transform: translateX(-20vw) translateY(0px) scaleX(-1); }
-              25% { transform: translateX(20vw) translateY(20px) scaleX(-1); }
-              50% { transform: translateX(60vw) translateY(-10px) scaleX(-1); }
-              100% { transform: translateX(120vw) translateY(30px) scaleX(-1); }
-            }
-            @keyframes swimLeft {
-              0% { transform: translateX(120vw) translateY(0px); }
-              25% { transform: translateX(80vw) translateY(-20px); }
-              50% { transform: translateX(40vw) translateY(10px); }
-              100% { transform: translateX(-20vw) translateY(-30px); }
+            .god-ray {
+              position: absolute;
+              top: -10%;
+              height: 130%;
+              background: linear-gradient(to bottom, rgba(186, 230, 253, 0.15) 0%, rgba(125, 211, 252, 0.05) 40%, transparent 100%);
+              transform-origin: top center;
+              pointer-events: none;
+              mix-blend-mode: screen;
+              filter: blur(25px);
             }
             .bubble {
               position: absolute;
-              border: 1px solid rgba(255,255,255,0.3);
+              background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), rgba(255,255,255,0.05) 60%, transparent);
+              border: 1px solid rgba(255, 255, 255, 0.2);
               border-radius: 50%;
-              background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), transparent);
               animation: floatUp linear infinite;
               z-index: 1;
               will-change: transform, opacity;
+              box-shadow: inset 0 0 8px rgba(255,255,255,0.2), 0 0 4px rgba(255,255,255,0.1);
             }
-            .fish {
+            @keyframes ray-sway {
+              0% { transform: rotate(calc(var(--base-rot) - 3deg)) scaleX(1); opacity: 0.5; }
+              50% { transform: rotate(var(--base-rot)) scaleX(1.15); opacity: 0.8; }
+              100% { transform: rotate(calc(var(--base-rot) + 3deg)) scaleX(0.9); opacity: 0.5; }
+            }
+            @keyframes caustic-wave {
+              0% { transform: scale(1) translate(0, 0); opacity: 0.3; }
+              33% { transform: scale(1.1) translate(3%, 2%); opacity: 0.7; }
+              66% { transform: scale(0.95) translate(-2%, 1%); opacity: 0.4; }
+              100% { transform: scale(1) translate(0, 0); opacity: 0.3; }
+            }
+            .caustic-light {
               position: absolute;
-              z-index: 2;
-              opacity: 0.5;
-              will-change: transform;
+              top: -20%; left: -10%; right: -10%; height: 60%;
+              background: radial-gradient(ellipse at 50% 0%, rgba(186, 230, 253, 0.25) 0%, rgba(56, 189, 248, 0.1) 40%, transparent 70%);
+              animation: caustic-wave 10s infinite ease-in-out;
+              mix-blend-mode: screen;
+              pointer-events: none;
+              filter: blur(20px);
+            }
+            .caustic-light-2 {
+              position: absolute;
+              top: -15%; left: 0%; right: -20%; height: 70%;
+              background: radial-gradient(ellipse at 60% 0%, rgba(224, 242, 254, 0.2) 0%, rgba(2, 132, 199, 0.08) 50%, transparent 70%);
+              animation: caustic-wave 14s infinite ease-in-out reverse;
+              mix-blend-mode: screen;
+              pointer-events: none;
+              filter: blur(25px);
             }
           `}</style>
           
-          {/* Base Underwater Image */}
-          <div 
-            className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none blur-sm scale-105" 
-            style={{ 
-              backgroundImage: "url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')",
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-            }}
-          />
-          
-          {/* Water Depth Gradient */}
-          <div className="absolute inset-0 bg-gradient-to-b from-cyan-400/20 via-blue-600/30 to-slate-900/90 z-0 pointer-events-none" />
-
-          {/* Sun Rays */}
-          <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[120%] bg-gradient-to-br from-white/10 via-white/5 to-transparent transform rotate-[25deg] z-0 pointer-events-none" />
-          <div className="absolute top-[-20%] left-[20%] w-[40%] h-[150%] bg-gradient-to-br from-cyan-100/10 via-transparent to-transparent transform rotate-[15deg] z-0 pointer-events-none" />
-
-          {/* Bubbles */}
-          <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-             {[...Array(15)].map((_, i) => (
-                <div key={`bubble-${i}`} className="bubble" style={{
-                  left: `${(i * 13) % 100}%`,
-                  bottom: `-${(i % 10) * 10}px`,
-                  width: `${5 + (i % 8) * 3}px`,
-                  height: `${5 + (i % 8) * 3}px`,
-                  animationDuration: `${8 + (i % 12)}s`,
-                  animationDelay: `-${i % 15}s`,
-                }} />
-             ))}
+          {/* Deep Ocean Base Gradient - Softer and more vibrant */}
+          <div className="absolute inset-0 w-full h-full z-0 pointer-events-none" style={{
+             background: 'linear-gradient(180deg, #0f4c75 0%, #0a3356 35%, #021626 100%)'
+          }}>
+            {/* Water Surface Reflection Caustics */}
+            <div className="caustic-light" />
+            <div className="caustic-light-2" />
           </div>
-          
-          {/* Swimming Fish (SVG Silhouettes) */}
+
+          {/* Soft Volumetric God Rays */}
           <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-            {/* School of small fish swimming right */}
-            <div className="fish" style={{ top: '20%', animation: 'swimRight 30s linear infinite' }}>
-               <svg width="40" height="20" viewBox="0 0 100 50" fill="white"><path d="M100 25 C80 10, 40 0, 20 25 C40 50, 80 40, 100 25 Z M0 15 L20 25 L0 35 Z"/></svg>
-               <svg width="30" height="15" viewBox="0 0 100 50" fill="white" style={{ position: 'absolute', top: '-20px', left: '-30px' }}><path d="M100 25 C80 10, 40 0, 20 25 C40 50, 80 40, 100 25 Z M0 15 L20 25 L0 35 Z"/></svg>
-               <svg width="25" height="12" viewBox="0 0 100 50" fill="white" style={{ position: 'absolute', top: '15px', left: '-20px' }}><path d="M100 25 C80 10, 40 0, 20 25 C40 50, 80 40, 100 25 Z M0 15 L20 25 L0 35 Z"/></svg>
-            </div>
-            
-            {/* A larger fish swimming left */}
-            <div className="fish" style={{ top: '60%', animation: 'swimLeft 45s linear infinite', opacity: 0.4 }}>
-               <svg width="80" height="40" viewBox="0 0 100 50" fill="white"><path d="M100 25 C80 10, 40 0, 20 25 C40 50, 80 40, 100 25 Z M0 15 L20 25 L0 35 Z"/></svg>
-            </div>
+             <div className="god-ray" style={{ left: '5%', width: '18%', '--base-rot': '15deg', animation: 'ray-sway 14s infinite alternate ease-in-out' } as React.CSSProperties} />
+             <div className="god-ray" style={{ left: '25%', width: '28%', '--base-rot': '8deg', animation: 'ray-sway 20s infinite alternate-reverse ease-in-out' } as React.CSSProperties} />
+             <div className="god-ray" style={{ left: '50%', width: '22%', '--base-rot': '-4deg', animation: 'ray-sway 17s infinite alternate ease-in-out' } as React.CSSProperties} />
+             <div className="god-ray" style={{ left: '70%', width: '25%', '--base-rot': '-14deg', animation: 'ray-sway 23s infinite alternate-reverse ease-in-out' } as React.CSSProperties} />
+             <div className="god-ray" style={{ left: '85%', width: '15%', '--base-rot': '-22deg', animation: 'ray-sway 16s infinite alternate ease-in-out' } as React.CSSProperties} />
+          </div>
+
+          {/* Beautiful Hollow Bubbles */}
+          <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
+             {[...Array(150)].map((_, i) => {
+                const size = 3 + (i % 6) + (Math.sin(i) * 2.5); // 3px to ~11.5px
+                return (
+                  <div key={`bubble-${i}`} className="bubble" style={{
+                    left: `${(i * 29) % 100}%`,
+                    bottom: `-${(i % 15) * 12}px`,
+                    width: `${size}px`,
+                    height: `${size}px`,
+                    animationDuration: `${12 + (i % 22)}s`,
+                    animationDelay: `-${(i * 3) % 25}s`,
+                  }} />
+                );
+             })}
           </div>
         </>
       )}
-      
+
       {isSakura && (
         <>
           <style>{`
@@ -835,11 +959,11 @@ export default function App() {
               will-change: transform, opacity;
             }
           `}</style>
-          
+
           {/* Base Sakura Background Image */}
-          <div 
-            className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none blur-sm scale-105" 
-            style={{ 
+          <div
+            className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none blur-sm scale-105"
+            style={{
               backgroundImage: "url('https://images.unsplash.com/photo-1522383225653-ed111181a951?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')",
               backgroundSize: 'cover',
               backgroundPosition: 'center',
@@ -849,17 +973,17 @@ export default function App() {
 
           {/* Falling Petals */}
           <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-             {[...Array(12)].map((_, i) => (
-                <div key={i} className="sakura-petal" style={{
-                  left: `${(i * 17) % 100}%`,
-                  top: `-${(i * 13) % 20}%`,
-                  width: `${12 + (i % 5) * 3}px`,
-                  height: `${12 + (i % 5) * 3}px`,
-                  animationDuration: `${7 + (i % 7)}s`,
-                  animationDelay: `-${i % 11}s`,
-                  opacity: 0.6 + ((i % 5) * 0.1)
-                }} />
-             ))}
+            {[...Array(12)].map((_, i) => (
+              <div key={i} className="sakura-petal" style={{
+                left: `${(i * 17) % 100}%`,
+                top: `-${(i * 13) % 20}%`,
+                width: `${12 + (i % 5) * 3}px`,
+                height: `${12 + (i % 5) * 3}px`,
+                animationDuration: `${7 + (i % 7)}s`,
+                animationDelay: `-${i % 11}s`,
+                opacity: 0.6 + ((i % 5) * 0.1)
+              }} />
+            ))}
           </div>
         </>
       )}
@@ -886,16 +1010,16 @@ export default function App() {
               will-change: transform, opacity, box-shadow;
             }
           `}</style>
-          
-          <div 
-            className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none blur-sm scale-105" 
-            style={{ 
+
+          <div
+            className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none blur-sm scale-105"
+            style={{
               backgroundImage: "url('https://images.unsplash.com/photo-1448375240586-882707db888b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')",
               backgroundSize: 'cover',
               backgroundPosition: 'center',
             }}
           />
-          
+
           <div className="absolute inset-0 bg-gradient-to-b from-green-900/30 via-emerald-900/40 to-slate-900/90 z-0 pointer-events-none" />
 
           <div className="absolute top-[-10%] left-[-20%] w-[70%] h-[150%] bg-gradient-to-br from-yellow-100/5 via-transparent to-transparent transform rotate-[30deg] z-0 pointer-events-none" />
@@ -903,14 +1027,14 @@ export default function App() {
 
           {/* Fireflies (rendered on top of blur) */}
           <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-             {[...Array(15)].map((_, i) => (
-                <div key={`firefly-${i}`} className="firefly" style={{
-                  left: `${(i * 17) % 100}%`,
-                  bottom: `${(i * 11) % 100}%`,
-                  animationDuration: `${4 + (i % 6)}s`,
-                  animationDelay: `-${i % 8}s`,
-                }} />
-             ))}
+            {[...Array(15)].map((_, i) => (
+              <div key={`firefly-${i}`} className="firefly" style={{
+                left: `${(i * 17) % 100}%`,
+                bottom: `${(i * 11) % 100}%`,
+                animationDuration: `${4 + (i % 6)}s`,
+                animationDelay: `-${i % 8}s`,
+              }} />
+            ))}
           </div>
         </>
       )}
@@ -1093,10 +1217,10 @@ export default function App() {
           </div>
           <div className="flex items-center gap-3 shrink-0 ml-2">
             {telegramLink && (
-              <a href={telegramLink} target="_blank" rel="noopener noreferrer" 
+              <a href={telegramLink} target="_blank" rel="noopener noreferrer"
                 className="hidden md:flex items-center gap-2 px-3 py-2 rounded-full border transition-all cursor-pointer mr-1"
                 style={{ backgroundColor: sidebarHoverBg, borderColor: sidebarBorderColor, color: sidebarText }}>
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 10-4 4 6 6 4-16-18 7 4 2 2 6 3-4"/></svg>
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 10-4 4 6 6 4-16-18 7 4 2 2 6 3-4" /></svg>
                 <span className="text-sm font-semibold whitespace-nowrap">รับแจ้งเตือน Telegram</span>
               </a>
             )}
@@ -1111,8 +1235,8 @@ export default function App() {
                 <span className="md:hidden text-xs">เข้าสู่ระบบ</span>
               </button>
             ) : (
-              <div 
-                className="hidden md:flex items-center gap-3 px-4 py-2 rounded-full border cursor-pointer transition-colors hover:shadow-sm" 
+              <div
+                className="hidden md:flex items-center gap-3 px-4 py-2 rounded-full border cursor-pointer transition-colors hover:shadow-sm"
                 style={{ backgroundColor: sidebarHoverBg, borderColor: sidebarBorderColor }}
                 onClick={() => setActiveTab('profile')}
               >
@@ -1155,12 +1279,12 @@ export default function App() {
                 {currentUser.role !== 'borrower' && navBtn('finance', 'การเงิน/มัดจำ', <Coins className="w-4 h-4 shrink-0" />)}
                 {currentUser.role !== 'borrower' && navBtn('reports', 'รายงานสถิติ', <BarChart4 className="w-4 h-4 shrink-0" />)}
                 {navBtn('settings', 'ตั้งค่าระบบ', <Settings className="w-4 h-4 shrink-0" />)}
-                
+
                 {telegramLink && (
-                  <a href={telegramLink} target="_blank" rel="noopener noreferrer" 
+                  <a href={telegramLink} target="_blank" rel="noopener noreferrer"
                     className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all mt-2"
                     style={{ backgroundColor: 'rgba(56, 189, 248, 0.1)', color: 'var(--color-primary-500)' }}>
-                    <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 10-4 4 6 6 4-16-18 7 4 2 2 6 3-4"/></svg>
+                    <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 10-4 4 6 6 4-16-18 7 4 2 2 6 3-4" /></svg>
                     <span>รับแจ้งเตือน Telegram</span>
                   </a>
                 )}
@@ -1170,7 +1294,7 @@ export default function App() {
         )}
 
         {/* Page Content */}
-        <div className="flex-1 w-full rounded-tl-3xl md:rounded-tl-[2.5rem] shadow-[inset_6px_6px_20px_rgba(0,0,0,0.12)] relative overflow-hidden z-10"
+        <div className="flex-1 w-full rounded-tl-3xl md:rounded-tl-[2.5rem] shadow-[inset_6px_6px_20px_rgba(0,0,0,0.12)] relative overflow-hidden z-40"
           style={{ backgroundColor: contentBg }}>
           <main className="w-full h-full overflow-y-auto overflow-x-hidden p-4 md:p-8 relative">
             <div
@@ -1179,156 +1303,156 @@ export default function App() {
                 slideDirection === 'left' ? 'slide-in-from-left-16' : 'slide-in-from-bottom-8'
                 }`}
             >
-            {loading ? (
-              <div className="rounded-2xl border p-24 flex flex-col justify-center items-center gap-4 text-center"
-                style={{ backgroundColor: headerBg, borderColor: headerBorder }}>
-                <RefreshCw className="w-10 h-10 animate-spin" style={{ color: 'var(--color-primary-500)' }} />
-                <div className="space-y-1">
-                  <h4 className="font-bold text-base" style={{ color: textPrimary }}>กำลังโหลดข้อมูลจากเซิร์ฟเวอร์...</h4>
-                  <p className="text-sm" style={{ color: textSecondary }}>กรุณารอสักครู่ ระบบกำลังเชื่อมต่อฐานข้อมูล</p>
+              {loading ? (
+                <div className="rounded-2xl border p-24 flex flex-col justify-center items-center gap-4 text-center"
+                  style={{ backgroundColor: headerBg, borderColor: headerBorder }}>
+                  <RefreshCw className="w-10 h-10 animate-spin" style={{ color: 'var(--color-primary-500)' }} />
+                  <div className="space-y-1">
+                    <h4 className="font-bold text-base" style={{ color: textPrimary }}>กำลังโหลดข้อมูลจากเซิร์ฟเวอร์...</h4>
+                    <p className="text-sm" style={{ color: textSecondary }}>กรุณารอสักครู่ ระบบกำลังเชื่อมต่อฐานข้อมูล</p>
+                  </div>
                 </div>
-              </div>
-            ) : errorMsg ? (
-              <div className="bg-red-50 border border-red-200 rounded-2xl p-8 text-center text-red-900 max-w-xl mx-auto space-y-4 my-8">
-                <p className="font-bold text-sm">การเชื่อมต่อผิดพลาด</p>
-                <p className="text-xs text-red-800 font-semibold">{errorMsg}</p>
-                <button onClick={loadAllData} className="px-4 py-2 bg-red-600 font-bold hover:bg-red-700 text-white rounded-lg text-xs">
-                  ลองเชื่อมต่อใหม่อีกครั้ง
-                </button>
-              </div>
-            ) : currentUser.disabled ? (
-              <div className="rounded-2xl p-8 text-center max-w-xl mx-auto space-y-4 my-8 border"
-                style={{ backgroundColor: theme === 'dark' ? '#1C1C1E' : '#FFF5F5', borderColor: '#FECACA' }}>
-                <div className="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-2xl mx-auto animate-pulse">🚫</div>
-                <p className="font-extrabold text-sm text-red-700">สิทธิ์การเข้าใช้งานถูกระงับชั่วคราว</p>
-                <p className="text-xs text-slate-500">💡 สลับบทบาทที่แถบด้านซ้ายเพื่อเข้าใช้งาน</p>
-              </div>
-            ) : (
-              <>
-                {activeTab === 'dashboard' && (
-                  <Dashboard
-                    stats={stats} transactions={transactions} equipment={equipment}
-                    onNavigateToTab={setActiveTab}
-                    onSelectTx={(tx, docType) => handlePrintTx(tx, docType)}
-                    onPayDeposit={async (tx) => { setActiveTab('finance'); }}
-                    currentUser={currentUser}
-                    onScheduleReturn={handleScheduleReturn}
-                    orgLatitude={orgLatitude}
-                    orgLongitude={orgLongitude}
-                    announcements={dashboardAnnouncements}
-                    onRestoreUser={() => setActiveTab(originalUserRole === 'admin' ? 'dashboard' : 'profile')}
-                    systemName={systemName}
-                    systemSubName={systemSubName}
-                    systemLogo={systemLogo}
-                  />
-                )}
-                {activeTab === 'inventory' && (
-                  <Inventory equipment={equipment}
-                    transactions={transactions}
-                    onAddOrUpdateEquipment={handleAddOrUpdateEquipment}
-                    onDeleteEquipment={handleDeleteEquipment}
-                    currentUserId={currentUser.id}
-                  />
-                )}
-                {activeTab === 'borrow-form' && (
-                  <BorrowForm equipment={equipment} transactions={transactions}
-                    onBorrowSubmit={handleBorrowSubmit}
-                    onNavigateToTab={setActiveTab}
-                    staffName={currentUser.name}
-                    currentUser={currentUser}
-                    orgLatitude={orgLatitude} orgLongitude={orgLongitude}
-                    initialData={wizardEditTx}
-                  />
-                )}
-                {activeTab === 'return-form' && (
-                  <ReturnForm transactions={transactions}
-                    onReturnSubmit={handleReturnSubmit}
-                    onSelectTx={(tx, docType) => handlePrintTx(tx, docType)}
-                    staffName={currentUser.name}
-                  />
-                )}
-                {activeTab === 'borrow-ledger' && (
-                  <BorrowLedger transactions={transactions}
-                    equipment={equipment}
-                    onSelectTx={(tx, docType) => handlePrintTx(tx, docType)}
-                    onBorrowClick={() => { setWizardEditTx(null); setActiveTab('borrow-form'); }}
-                    onReturnClick={() => setActiveTab('return-form')}
-                    onEditWizard={(tx) => {
-                      setWizardEditTx(tx);
-                      setActiveTab('borrow-form');
-                    }}
-                    currentUserRole={currentUser.role}
-                    onRefreshData={loadAllData}
-                  />
-                )}
-                {activeTab === 'finance' && (
-                  <FinanceWindow transactions={transactions} payments={payments}
-                    onPayDeposit={handlePayDeposit}
-                    onSelectTx={(tx, docType) => handlePrintTx(tx, docType)}
-                    staffName={currentUser.name}
-                  />
-                )}
-                {activeTab === 'reports' && (
-                  <ReportsView transactions={transactions} payments={payments} equipment={equipment} />
-                )}
-                {activeTab === 'settings' && (
-                  <SettingsView
-                    currentUser={currentUser}
-                    onSettingsUpdated={loadAllData}
-                    systemName={systemName} systemSubName={systemSubName} systemLogo={systemLogo}
-                    contractTerms={contractTerms} paperSize={paperSize}
-                    orgLatitude={orgLatitude} orgLongitude={orgLongitude} orgAddress={orgAddress}
-                    loginFeatureImage={loginFeatureImage}
-                    loginFeatureText={loginFeatureText}
-                    colorTone={colorTone}
-                    onColorToneChange={setColorTone}
-                    textSize={textSize}
-                    onTextSizeChange={setTextSize}
-                    printTemplateConfig={printTemplateConfig}
-                    rolePermissions={rolePermissions}
-                    onPermissionsChange={handlePermissionsChange}
-                    telegramLink={telegramLink}
-                    telegramToken={telegramToken}
-                    telegramChatId={telegramChatId}
-                    envTelegramToken={envTelegramToken}
-                    envTelegramChatId={envTelegramChatId}
-                  />
-                )}
-                {activeTab === 'profile' && (
-                  <ProfileView 
-                    user={currentUser} 
-                    users={users}
-                    transactions={transactions}
-                    onlineUserIds={onlineUserIds}
-                    onUpdateUser={handleUpdateProfile} 
-                  />
-                )}
-                {activeTab === 'announcements' && (
-                  <AnnouncementsView 
-                    announcements={dashboardAnnouncements}
-                    onSaveAnnouncements={async (newAnnouncements) => {
-                      try {
-                        const resp = await fetch('/api/announcements', {
-                          method: 'POST',
-                          headers: { 'Content-Type': 'application/json' },
-                          body: JSON.stringify({ dashboardAnnouncements: JSON.stringify(newAnnouncements) })
-                        });
-                        if (!resp.ok) {
-                          const errData = await resp.json().catch(() => ({}));
-                          throw new Error(errData.error || 'Failed to save announcements');
+              ) : errorMsg ? (
+                <div className="bg-red-50 border border-red-200 rounded-2xl p-8 text-center text-red-900 max-w-xl mx-auto space-y-4 my-8">
+                  <p className="font-bold text-sm">การเชื่อมต่อผิดพลาด</p>
+                  <p className="text-xs text-red-800 font-semibold">{errorMsg}</p>
+                  <button onClick={loadAllData} className="px-4 py-2 bg-red-600 font-bold hover:bg-red-700 text-white rounded-lg text-xs">
+                    ลองเชื่อมต่อใหม่อีกครั้ง
+                  </button>
+                </div>
+              ) : currentUser.disabled ? (
+                <div className="rounded-2xl p-8 text-center max-w-xl mx-auto space-y-4 my-8 border"
+                  style={{ backgroundColor: theme === 'dark' ? '#1C1C1E' : '#FFF5F5', borderColor: '#FECACA' }}>
+                  <div className="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-2xl mx-auto animate-pulse">🚫</div>
+                  <p className="font-extrabold text-sm text-red-700">สิทธิ์การเข้าใช้งานถูกระงับชั่วคราว</p>
+                  <p className="text-xs text-slate-500">💡 สลับบทบาทที่แถบด้านซ้ายเพื่อเข้าใช้งาน</p>
+                </div>
+              ) : (
+                <>
+                  {activeTab === 'dashboard' && (
+                    <Dashboard
+                      stats={stats} transactions={transactions} equipment={equipment}
+                      onNavigateToTab={setActiveTab}
+                      onSelectTx={(tx, docType) => handlePrintTx(tx, docType)}
+                      onPayDeposit={async (tx) => { setActiveTab('finance'); }}
+                      currentUser={currentUser}
+                      onScheduleReturn={handleScheduleReturn}
+                      orgLatitude={orgLatitude}
+                      orgLongitude={orgLongitude}
+                      announcements={dashboardAnnouncements}
+                      onRestoreUser={() => setActiveTab(originalUserRole === 'admin' ? 'dashboard' : 'profile')}
+                      systemName={systemName}
+                      systemSubName={systemSubName}
+                      systemLogo={systemLogo}
+                    />
+                  )}
+                  {activeTab === 'inventory' && (
+                    <Inventory equipment={equipment}
+                      transactions={transactions}
+                      onAddOrUpdateEquipment={handleAddOrUpdateEquipment}
+                      onDeleteEquipment={handleDeleteEquipment}
+                      currentUserId={currentUser.id}
+                    />
+                  )}
+                  {activeTab === 'borrow-form' && (
+                    <BorrowForm equipment={equipment} transactions={transactions}
+                      onBorrowSubmit={handleBorrowSubmit}
+                      onNavigateToTab={setActiveTab}
+                      staffName={currentUser.name}
+                      currentUser={currentUser}
+                      orgLatitude={orgLatitude} orgLongitude={orgLongitude}
+                      initialData={wizardEditTx}
+                    />
+                  )}
+                  {activeTab === 'return-form' && (
+                    <ReturnForm transactions={transactions}
+                      onReturnSubmit={handleReturnSubmit}
+                      onSelectTx={(tx, docType) => handlePrintTx(tx, docType)}
+                      staffName={currentUser.name}
+                    />
+                  )}
+                  {activeTab === 'borrow-ledger' && (
+                    <BorrowLedger transactions={transactions}
+                      equipment={equipment}
+                      onSelectTx={(tx, docType) => handlePrintTx(tx, docType)}
+                      onBorrowClick={() => { setWizardEditTx(null); setActiveTab('borrow-form'); }}
+                      onReturnClick={() => setActiveTab('return-form')}
+                      onEditWizard={(tx) => {
+                        setWizardEditTx(tx);
+                        setActiveTab('borrow-form');
+                      }}
+                      currentUserRole={currentUser.role}
+                      onRefreshData={loadAllData}
+                    />
+                  )}
+                  {activeTab === 'finance' && (
+                    <FinanceWindow transactions={transactions} payments={payments}
+                      onPayDeposit={handlePayDeposit}
+                      onSelectTx={(tx, docType) => handlePrintTx(tx, docType)}
+                      staffName={currentUser.name}
+                    />
+                  )}
+                  {activeTab === 'reports' && (
+                    <ReportsView transactions={transactions} payments={payments} equipment={equipment} />
+                  )}
+                  {activeTab === 'settings' && (
+                    <SettingsView
+                      currentUser={currentUser}
+                      onSettingsUpdated={loadAllData}
+                      systemName={systemName} systemSubName={systemSubName} systemLogo={systemLogo}
+                      contractTerms={contractTerms} paperSize={paperSize}
+                      orgLatitude={orgLatitude} orgLongitude={orgLongitude} orgAddress={orgAddress}
+                      loginFeatureImage={loginFeatureImage}
+                      loginFeatureText={loginFeatureText}
+                      colorTone={colorTone}
+                      onColorToneChange={setColorTone}
+                      textSize={textSize}
+                      onTextSizeChange={setTextSize}
+                      printTemplateConfig={printTemplateConfig}
+                      rolePermissions={rolePermissions}
+                      onPermissionsChange={handlePermissionsChange}
+                      telegramLink={telegramLink}
+                      telegramToken={telegramToken}
+                      telegramChatId={telegramChatId}
+                      envTelegramToken={envTelegramToken}
+                      envTelegramChatId={envTelegramChatId}
+                    />
+                  )}
+                  {activeTab === 'profile' && (
+                    <ProfileView
+                      user={currentUser}
+                      users={users}
+                      transactions={transactions}
+                      onlineUserIds={onlineUserIds}
+                      onUpdateUser={handleUpdateProfile}
+                    />
+                  )}
+                  {activeTab === 'announcements' && (
+                    <AnnouncementsView
+                      announcements={dashboardAnnouncements}
+                      onSaveAnnouncements={async (newAnnouncements) => {
+                        try {
+                          const resp = await fetch('/api/announcements', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ dashboardAnnouncements: JSON.stringify(newAnnouncements) })
+                          });
+                          if (!resp.ok) {
+                            const errData = await resp.json().catch(() => ({}));
+                            throw new Error(errData.error || 'Failed to save announcements');
+                          }
+                          setDashboardAnnouncements(newAnnouncements);
+                          addToast('อัพโหลดประกาศขึ้นแดชบอร์ดเรียบร้อยแล้ว', 'success');
+                        } catch (err) {
+                          console.error(err);
+                          addToast('เกิดข้อผิดพลาดในการอัพโหลดประกาศ', 'error');
+                          throw err;
                         }
-                        setDashboardAnnouncements(newAnnouncements);
-                        addToast('อัพโหลดประกาศขึ้นแดชบอร์ดเรียบร้อยแล้ว', 'success');
-                      } catch (err) {
-                        console.error(err);
-                        addToast('เกิดข้อผิดพลาดในการอัพโหลดประกาศ', 'error');
-                        throw err;
-                      }
-                    }}
-                  />
-                )}
-              </>
-            )}
+                      }}
+                    />
+                  )}
+                </>
+              )}
             </div>
           </main>
         </div>
@@ -1360,12 +1484,11 @@ export default function App() {
             }}
           >
             <div className="flex items-center gap-3.5">
-              <div className={`rounded-full p-2 flex-shrink-0 shadow-sm ${
-                toast.type === 'success' ? 'bg-gradient-to-br from-emerald-400 to-emerald-500 text-white' : 
-                toast.type === 'error' ? 'bg-gradient-to-br from-rose-400 to-rose-500 text-white' : 
-                toast.type === 'warning' ? 'bg-gradient-to-br from-amber-400 to-amber-500 text-white' : 
-                'bg-gradient-to-br from-sky-400 to-sky-500 text-white'
-              }`}>
+              <div className={`rounded-full p-2 flex-shrink-0 shadow-sm ${toast.type === 'success' ? 'bg-gradient-to-br from-emerald-400 to-emerald-500 text-white' :
+                toast.type === 'error' ? 'bg-gradient-to-br from-rose-400 to-rose-500 text-white' :
+                  toast.type === 'warning' ? 'bg-gradient-to-br from-amber-400 to-amber-500 text-white' :
+                    'bg-gradient-to-br from-sky-400 to-sky-500 text-white'
+                }`}>
                 {toast.type === 'success' && <CheckCircle2 className="w-5 h-5" />}
                 {toast.type === 'error' && <XCircle className="w-5 h-5" />}
                 {toast.type === 'warning' && <AlertCircle className="w-5 h-5" />}
@@ -1385,3 +1508,4 @@ export default function App() {
     </div>
   );
 }
+
